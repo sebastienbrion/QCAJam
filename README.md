@@ -39,6 +39,12 @@ jmvtools::install()
 
 [`data/lipset_fuzzy.csv`](data/lipset_fuzzy.csv) holds the fuzzy version of Lipset's data on the survival of democracy in 18 European countries between the wars, exported from the `LF` dataset of the QCA package.
 
+**Source of the data.** The indicators come from Lipset (1959), as used and calibrated in Rihoux and De Meur (2009) and Ragin (2009). The file reproduces the `LF` dataset distributed with the QCA package (Dușa), licensed under GPL (>= 3).
+
+- Lipset, S. M. (1959). Some social requisites of democracy: Economic development and political legitimacy. *American Political Science Review, 53*(1), 69-105.
+- Rihoux, B., & De Meur, G. (2009). Crisp-set Qualitative Comparative Analysis (csQCA). In B. Rihoux & C. C. Ragin (Eds.), *Configurational comparative methods* (pp. 33-68). Sage.
+- Ragin, C. C. (2009). Qualitative Comparative Analysis using fuzzy sets (fsQCA). In B. Rihoux & C. C. Ragin (Eds.), *Configurational comparative methods* (pp. 87-121). Sage.
+
 Outcome: `SURV` (survival of democracy). Conditions: `DEV`, `URB`, `LIT`, `IND`, `STB`. Case labels: `Country`.
 
 **Necessity** (default thresholds: consistency 0.9, coverage 0.6, RoN 0.5): `LIT` and `STB` are flagged as necessary.
