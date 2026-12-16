@@ -1,0 +1,71 @@
+# QCAJam
+
+Qualitative Comparative Analysis (QCA) of crisp and fuzzy sets in [jamovi](https://www.jamovi.org), built on the R packages [QCA](https://cran.r-project.org/package=QCA) and [SetMethods](https://cran.r-project.org/package=SetMethods).
+
+Version 0.9.0 (beta). Please check important results against another QCA tool before publishing them.
+
+## Analyses
+
+| Analysis | What it does |
+|---|---|
+| **QCA calibration** | Direct calibration of a variable into crisp or fuzzy set scores (new variable), with a plot and the number of cases on each side of the crossover. |
+| **QCA necessity** | Consistency, coverage and relevance (RoN) of each condition and its negation. |
+| **QCA sufficiency and minimization** | Truth table, complex, parsimonious and intermediate solutions, model ambiguity and Fiss configuration table. |
+| **QCA robustness** | Changes of calibration (Var1), consistency cut-off (Var2) and minimum number of cases (Var3), each compared with the initial solution and, optionally, combined. |
+
+### Sufficiency and minimization
+
+- Consistency, PRI and frequency cut-offs; negated outcome; case labels.
+- Directional expectations for the intermediate solution.
+- When several solutions fit the data equally well: prime implicant chart, list of the possible solutions with their fit and two robustness indices, choice of the prime implicants to keep, optional row dominance (as in fsQCA).
+- Optional configuration table in the notation of Fiss (2011), with core and peripheral conditions.
+
+## Installation
+
+QCAJam is not in the jamovi library yet. To install it from a `.jmo` file: open jamovi, choose **Modules** (the `+` button), **jamovi library**, **Sideload**, and select the file.
+
+To build it from the sources, with R and the [jmvtools](https://dev.jamovi.org) package:
+
+```r
+jmvtools::install()
+```
+
+## Data
+
+- Conditions and outcome are set membership scores between 0 and 1. Use **QCA calibration** first for raw variables.
+- Cases with a missing value on a variable of the analysis are left out, and listed under the results.
+
+## Example
+
+[`data/lipset_fuzzy.csv`](data/lipset_fuzzy.csv) holds the fuzzy version of Lipset's data on the survival of democracy in 18 European countries between the wars, exported from the `LF` dataset of the QCA package.
+
+Outcome: `SURV` (survival of democracy). Conditions: `DEV`, `URB`, `LIT`, `IND`, `STB`. Case labels: `Country`.
+
+**Necessity** (default thresholds: consistency 0.9, coverage 0.6, RoN 0.5): `LIT` and `STB` are flagged as necessary.
+
+**Sufficiency** (default cut-offs: consistency 0.8, PRI 0.5, 1 case):
+
+| Solution | Result | Consistency | Coverage |
+|---|---|---|---|
+| Complex | `DEV*URB*LIT*IND*STB + DEV*~URB*LIT*~IND*STB` | 0.870 | 0.658 |
+| Parsimonious | `DEV*~IND + URB*STB` | 0.850 | 0.714 |
+
+`*` means "and", `+` means "or", `~` means "absent".
+
+## References
+
+- Dușa, A. (2019). *QCA with R. A comprehensive resource*. Springer.
+- Oana, I.-E., & Schneider, C. Q. (2018). SetMethods: An add-on R package for advanced QCA. *The R Journal, 10*(1), 507-533.
+- Oana, I.-E., Schneider, C. Q., & Thomann, E. (2021). *Qualitative Comparative Analysis using R: A beginner's guide*. Cambridge University Press.
+- Fiss, P. C. (2011). Building better causal theories: A fuzzy set approach to typologies in organization research. *Academy of Management Journal, 54*(2), 393-420.
+- Ragin, C. C. (2008). *Redesigning social inquiry: Fuzzy sets and beyond*. University of Chicago Press.
+- Baumgartner, M., & Thiem, A. (2017). Model ambiguities in configurational comparative research. *Sociological Methods & Research, 46*(4), 954-987.
+- Parkkinen, V.-P., & Baumgartner, M. (2023). Robustness and model selection in configurational causal modeling. *Sociological Methods & Research, 52*(1), 176-208.
+
+Please cite the QCA and SetMethods packages when you report results obtained with QCAJam.
+
+## Author and licence
+
+Sébastien Brion (sebastienbrion@etik.com).
+
+Licence: GPL (>= 3).
