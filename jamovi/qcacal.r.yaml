@@ -1,0 +1,99 @@
+---
+name:  qcacal
+title: QCA calibration
+jrs:   '1.1'
+
+items:
+    - name: summary
+      title: Calibration summary
+      type: Table
+      rows: 2
+      columns:
+        - name: what
+          title: ''
+          type: text
+        - name: n
+          title: N
+          type: integer
+        - name: min
+          title: Minimum
+          type: number
+        - name: mean
+          title: Mean
+          type: number
+        - name: max
+          title: Maximum
+          type: number
+        - name: skew
+          title: Skewness
+          type: number
+      clearWith:
+        - variable
+        - calType
+        - excl
+        - cross
+        - incl
+        - logistic
+        - idm
+
+    - name: members
+      title: Membership of the cases
+      type: Table
+      rows: 4
+      columns:
+        - name: what
+          title: ''
+          type: text
+        - name: n
+          title: N
+          type: integer
+        - name: prop
+          title: Proportion
+          type: number
+          format: zto
+      clearWith:
+        - variable
+        - calType
+        - excl
+        - cross
+        - incl
+        - logistic
+        - idm
+
+    - name: calOV
+      title: Calibrated
+      type: Output
+      varTitle: Calibrated
+      varDescription: Set membership scores obtained with the QCA calibration
+      measureType: continuous
+      clearWith:
+        - newName
+        - variable
+        - calType
+        - excl
+        - cross
+        - incl
+        - logistic
+        - idm
+
+    - name: curve
+      title: Calibration plot
+      type: Image
+      width: 520
+      height: 480
+      renderFun: .plot
+      visible: (plot)
+      clearWith:
+        - variable
+        - calType
+        - excl
+        - cross
+        - incl
+        - logistic
+        - idm
+
+    - name: text
+      title: Messages
+      type: Preformatted
+      visible: false
+...

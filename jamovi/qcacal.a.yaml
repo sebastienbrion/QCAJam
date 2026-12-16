@@ -1,0 +1,67 @@
+---
+name:  qcacal
+title: QCA calibration
+menuGroup: QCAJam
+version: '1.0.0'
+jas: '1.2'
+
+options:
+    - name: data
+      type: Data
+
+    - name: variable
+      title: Variable to calibrate
+      type: Variable
+      permitted: [numeric]
+
+    - name: calType
+      title: Calibrate into
+      type: List
+      options:
+        - title: Fuzzy set
+          name:  fuzzy
+        - title: Crisp set (0 / 1)
+          name:  crisp
+      default: fuzzy
+
+    - name: excl
+      title: Full exclusion (membership about 0)
+      type: String
+      default: ''
+
+    - name: cross
+      title: Crossover (membership 0.5)
+      type: String
+      default: ''
+
+    - name: incl
+      title: Full inclusion (membership about 1)
+      type: String
+      default: ''
+
+    - name: logistic
+      title: Logistic function
+      type: Bool
+      default: true
+
+    - name: idm
+      title: Membership at full exclusion / inclusion
+      type: Number
+      min: 0.51
+      max: 0.999
+      default: 0.95
+
+    - name: calOV
+      title: Save the calibrated values as a new variable
+      type: Output
+
+    - name: newName
+      title: Name of the new variable
+      type: String
+      default: ''
+
+    - name: plot
+      title: Plot raw against calibrated values
+      type: Bool
+      default: true
+...

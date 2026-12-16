@@ -1,0 +1,119 @@
+title: QCA sufficiency and minimization
+name: qcamin
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+  - type: VariableSupplier
+    persistentItems: false
+    stretchFactor: 1
+    children:
+      - type: TargetLayoutBox
+        label: Outcome
+        children:
+          - type: VariablesListBox
+            name: outcome
+            maxItemCount: 1
+            isTarget: true
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: negateOutcome
+      - type: TargetLayoutBox
+        label: Conditions
+        children:
+          - type: VariablesListBox
+            name: conditions
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Case labels
+        children:
+          - type: VariablesListBox
+            name: caseLabels
+            maxItemCount: 1
+            isTarget: true
+  - type: Label
+    label: Model settings
+    children:
+      - type: TextBox
+        name: inclCut
+        format: number
+      - type: TextBox
+        name: priCut
+        format: number
+      - type: TextBox
+        name: nCut
+        format: number
+  - type: Label
+    label: Truth table
+    children:
+      - type: CheckBox
+        name: showRemainders
+  - type: Label
+    label: Minimization process (Standard Analysis)
+    children:
+      - type: ComboBox
+        name: solution
+  - type: CollapseBox
+    label: Directional expectations (intermediate solution)
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: ListBox
+        name: dirExp
+        showColumnHeaders: false
+        stretchFactor: 1
+        columns:
+          - name: var
+            label: Condition
+            selectable: false
+            stretchFactor: 1
+            maxWidth: 300
+            template:
+              type: VariableLabel
+          - name: expect
+            label: Should contribute to the outcome when
+            selectable: false
+            stretchFactor: 1
+            template:
+              type: ComboBox
+              label: ''
+  - type: CollapseBox
+    label: Model ambiguity
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: rowDom
+          - type: TextBox
+            name: piChoice
+            format: string
+      - type: Label
+        label: Robustness of the possible solutions
+        children:
+          - type: TextBox
+            name: robIncl
+            format: string
+          - type: TextBox
+            name: robN
+            format: string
+          - type: TextBox
+            name: robShift
+            format: number
+  - type: CollapseBox
+    label: Graphical representation (Fiss table, intermediate solution)
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: showFiss
+          - type: TextBox
+            name: modelKeep
+            format: string

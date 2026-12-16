@@ -1,0 +1,81 @@
+---
+name:  qcarob
+title: QCA robustness
+menuGroup: QCAJam
+version: '1.0.0'
+jas: '1.2'
+
+options:
+    - name: data
+      type: Data
+
+    - name: outcome
+      title: Outcome
+      type: Variable
+      permitted: [numeric, factor]
+
+    - name: conditions
+      title: Conditions
+      type: Variables
+      permitted: [numeric, factor]
+
+    - name: varyCond
+      title: Condition to vary (Vm1)
+      type: Variable
+      permitted: [numeric, factor]
+
+    - name: caseLabels
+      title: Case labels
+      type: Variable
+      permitted: [numeric, factor, id]
+
+    - name: inclCut
+      title: Initial consistency cut-off
+      type: Number
+      min: 0
+      max: 1
+      default: 0.8
+
+    - name: priCut
+      title: Initial PRI cut-off
+      type: Number
+      min: 0
+      max: 1
+      default: 0.5
+
+    - name: nCut
+      title: Initial minimum number of cases
+      type: Integer
+      min: 1
+      default: 1
+
+    - name: solution
+      title: Solution
+      type: List
+      options:
+        - title: Complex
+          name: complex
+        - title: Parsimonious
+          name: parsimonious
+      default: parsimonious
+
+    - name: calShifts
+      title: 'Vm1 - change of the scores of that condition, in % (e.g. -10 10)'
+      type: String
+      default: ''
+
+    - name: inclTests
+      title: 'Vm2 - consistency cut-offs to test'
+      type: String
+      default: '0.75'
+
+    - name: nTests
+      title: 'Vm3 - minimum numbers of cases to test'
+      type: String
+      default: ''
+
+    - name: combine
+      title: Combine the variation models (fit-oriented robustness)
+      type: Bool
+      default: false
+...

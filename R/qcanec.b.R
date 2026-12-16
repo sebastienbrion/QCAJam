@@ -1,0 +1,46 @@
+
+qcanecClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
+    "qcanecClass",
+    inherit = qcanecBase,
+    private = list(
+        .run = function() {
+
+            if (is.null(self$options$outcome) ||
+                length(self$options$conditions) < 1) {
+                self$results$text$setContent(
+                    "Select one outcome and at least one condition (fuzzy or crisp sets, values between 0 and 1).")
+                self$results$text$setVisible(TRUE)
+                return()
+            }
+
+            outcome <- self$options$outcome
+            conds   <- self$options$conditions
+            vars    <- c(conds, outcome)
+            dat <- qcaPrepareData(self$data, vars)
+
+            rows <- qcaNecessityRows(
+                dat, outcome, conds,
+                negateOutcome = self$options$negateOutcome,
+                showNegated   = self$options$showNegated,
+                inclCut       = self$options$inclCut,
+                ronCut        = self$options$ronCut,
+                covCut        = self$options$covCut
+            )
+
+            tab <- self$results$nec
+            tab$setTitle(paste0(
+                "Necessity analysis for ",
+                if (self$options$negateOutcome) "~" else "", outcome))
+
+            for (i in seq_len(nrow(rows))) {
+                tab$addRow(rowKey = i, values = as.list(rows[i, , drop = FALSE]))
+            }
+
+            tab$setNote(
+                "def",
+                paste0("A condition is flagged as necessary when its consistency (inclN) is at least ",
+                       self$options$inclCut, ", its coverage (covN) is at least ",
+                       self$options$covCut, " and its relevance (RoN) is at least ",
+                       self$options$ronCut, "."))
+        })
+)

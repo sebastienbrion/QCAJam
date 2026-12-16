@@ -1,0 +1,92 @@
+title: QCA robustness
+name: qcarob
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+  - type: VariableSupplier
+    persistentItems: true
+    stretchFactor: 1
+    children:
+      - type: TargetLayoutBox
+        label: Outcome
+        children:
+          - type: VariablesListBox
+            name: outcome
+            maxItemCount: 1
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Conditions
+        children:
+          - type: VariablesListBox
+            name: conditions
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Case labels
+        children:
+          - type: VariablesListBox
+            name: caseLabels
+            maxItemCount: 1
+            isTarget: true
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: TextBox
+        name: inclCut
+        format: number
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: TextBox
+        name: priCut
+        format: number
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: TextBox
+        name: nCut
+        format: number
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: ComboBox
+        name: solution
+  - type: CollapseBox
+    label: Variation models
+    collapsed: false
+    stretchFactor: 1
+    children:
+      - type: VariableSupplier
+        persistentItems: true
+        stretchFactor: 1
+        children:
+          - type: TargetLayoutBox
+            label: Condition to vary (Vm1)
+            children:
+              - type: VariablesListBox
+                name: varyCond
+                maxItemCount: 1
+                isTarget: true
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: TextBox
+            name: calShifts
+            format: string
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: TextBox
+            name: inclTests
+            format: string
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: TextBox
+            name: nTests
+            format: string
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: combine

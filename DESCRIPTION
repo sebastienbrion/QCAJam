@@ -1,0 +1,14 @@
+Package: QCAJam
+Type: Package
+Title: Qualitative Comparative Analysis (QCA) for jamovi
+Version: 0.0.0
+Author: Sébastien Brion
+Maintainer: Sébastien Brion <sebastienbrion@etik.com>
+Description: Calibration, necessity analysis, sufficiency analysis with Boolean
+    minimization of crisp and fuzzy sets, and fit-oriented robustness tests,
+    built on the QCA and SetMethods R packages.
+License: GPL (>= 3)
+Encoding: UTF-8
+LazyData: true
+Imports: jmvcore (>= 0.8.5), R6, QCA, SetMethods
+

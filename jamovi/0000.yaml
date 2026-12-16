@@ -1,0 +1,42 @@
+---
+title: Qualitative Comparative Analysis (QCA) for jamovi
+name: QCAJam
+version: 0.0.0
+jms: '1.0'
+authors:
+  - Sébastien Brion
+maintainer: Sébastien Brion <sebastienbrion@etik.com>
+date: '1970-01-01'
+type: R
+description: >-
+  More about what it does (maybe more than one line) Use four spaces when
+  indenting paragraphs within the Description.
+analyses:
+  - title: QCA calibration
+    name: qcacal
+    ns: QCAJam
+    category: analyses
+    menuGroup: QCAJam
+    menuTitle: QCA calibration
+  - title: QCA necessity
+    name: qcanec
+    ns: QCAJam
+    category: analyses
+    menuGroup: QCAJam
+    menuTitle: QCA necessity
+  - title: QCA sufficiency and minimization
+    name: qcamin
+    ns: QCAJam
+    category: analyses
+    menuGroup: QCAJam
+    menuTitle: QCA sufficiency and minimization
+  - title: QCA robustness
+    name: qcarob
+    ns: QCAJam
+    category: analyses
+    menuGroup: QCAJam
+    menuTitle: QCA robustness
+usesNative: true
+minApp: 1.0.8
+
+...

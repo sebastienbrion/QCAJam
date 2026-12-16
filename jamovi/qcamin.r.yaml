@@ -1,0 +1,152 @@
+---
+name:  qcamin
+title: QCA sufficiency and minimization
+jrs:   '1.1'
+
+items:
+    - name: ttable
+      title: Truth table
+      type: Table
+      rows: 0
+      columns: []
+      clearWith:
+        - outcome
+        - conditions
+        - inclCut
+        - priCut
+        - nCut
+        - negateOutcome
+        - showRemainders
+
+    - name: pichart
+      title: Prime implicant chart
+      type: Table
+      rows: 0
+      columns: []
+      visible: false
+      clearWith:
+        - outcome
+        - conditions
+        - caseLabels
+        - inclCut
+        - priCut
+        - nCut
+        - negateOutcome
+        - solution
+        - dirExp
+        - piChoice
+        - rowDom
+
+    - name: pisol
+      title: Possible solutions of the prime implicant chart
+      type: Table
+      rows: 0
+      columns: []
+      visible: false
+      clearWith:
+        - outcome
+        - conditions
+        - caseLabels
+        - inclCut
+        - priCut
+        - nCut
+        - negateOutcome
+        - solution
+        - dirExp
+        - piChoice
+        - rowDom
+        - robIncl
+        - robN
+        - robShift
+
+    - name: piexpr
+      title: Configurations coded 1
+      type: Table
+      rows: 0
+      columns: []
+      visible: false
+      clearWith:
+        - outcome
+        - conditions
+        - caseLabels
+        - inclCut
+        - priCut
+        - nCut
+        - negateOutcome
+        - solution
+        - dirExp
+        - piChoice
+        - rowDom
+
+    - name: sol
+      title: Solution
+      type: Table
+      rows: 0
+      columns:
+        - name: model
+          title: Model
+          type: text
+          combineBelow: true
+        - name: term
+          title: Configuration
+          type: text
+        - name: inclS
+          title: Consistency
+          type: number
+          format: zto
+          superTitle: Parameters of fit
+        - name: PRI
+          title: PRI
+          type: number
+          format: zto
+          superTitle: Parameters of fit
+        - name: covS
+          title: Raw coverage
+          type: number
+          format: zto
+          superTitle: Parameters of fit
+        - name: covU
+          title: Unique coverage
+          type: number
+          format: zto
+          superTitle: Parameters of fit
+        - name: cases
+          title: Cases
+          type: text
+      clearWith:
+        - outcome
+        - conditions
+        - inclCut
+        - priCut
+        - nCut
+        - negateOutcome
+        - solution
+        - dirExp
+        - piChoice
+        - rowDom
+        - modelKeep
+
+    - name: fiss
+      title: Configurations (Fiss notation)
+      type: Html
+      visible: false
+      clearWith:
+        - outcome
+        - conditions
+        - caseLabels
+        - inclCut
+        - priCut
+        - nCut
+        - negateOutcome
+        - solution
+        - dirExp
+        - piChoice
+        - rowDom
+        - modelKeep
+        - showFiss
+
+    - name: text
+      title: Messages
+      type: Preformatted
+      visible: false
+...

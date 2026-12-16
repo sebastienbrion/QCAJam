@@ -1,0 +1,48 @@
+title: QCA necessity
+name: qcanec
+jus: '3.0'
+stage: 0
+compilerMode: aggressive
+children:
+  - type: VariableSupplier
+    persistentItems: false
+    stretchFactor: 1
+    children:
+      - type: TargetLayoutBox
+        label: Outcome
+        children:
+          - type: VariablesListBox
+            name: outcome
+            maxItemCount: 1
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Conditions
+        children:
+          - type: VariablesListBox
+            name: conditions
+            isTarget: true
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: CheckBox
+        name: negateOutcome
+      - type: CheckBox
+        name: showNegated
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: TextBox
+        name: inclCut
+        format: number
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: TextBox
+        name: covCut
+        format: number
+  - type: LayoutBox
+    margin: large
+    children:
+      - type: TextBox
+        name: ronCut
+        format: number

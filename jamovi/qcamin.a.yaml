@@ -1,0 +1,125 @@
+---
+name:  qcamin
+title: QCA sufficiency and minimization
+menuGroup: QCAJam
+version: '1.0.0'
+jas: '1.2'
+
+options:
+    - name: data
+      type: Data
+
+    - name: outcome
+      title: Outcome
+      type: Variable
+      permitted: [numeric, factor]
+
+    - name: conditions
+      title: Conditions
+      type: Variables
+      permitted: [numeric, factor]
+
+    - name: caseLabels
+      title: Case labels
+      type: Variable
+      permitted: [numeric, factor, id]
+
+    - name: inclCut
+      title: Consistency cut-off (incl.cut)
+      type: Number
+      min: 0
+      max: 1
+      default: 0.8
+
+    - name: priCut
+      title: PRI cut-off (pri.cut)
+      type: Number
+      min: 0
+      max: 1
+      default: 0.5
+
+    - name: nCut
+      title: Minimum number of cases (n.cut)
+      type: Integer
+      min: 1
+      default: 1
+
+    - name: dirExp
+      title: Directional expectations
+      type: Array
+      default: null
+      template:
+          type: Group
+          elements:
+            - name: var
+              type: Variable
+            - name: expect
+              type: List
+              options:
+                - name: present
+                  title: Present
+                - name: absent
+                  title: Absent
+                - name: both
+                  title: Present or absent
+              default: both
+
+    - name: negateOutcome
+      title: Negate the outcome (~outcome)
+      type: Bool
+      default: false
+
+    - name: showRemainders
+      title: Show logical remainders in the truth table
+      type: Bool
+      default: false
+
+    - name: solution
+      title: Solution
+      type: List
+      options:
+        - title: Complex
+          name:  complex
+        - title: Parsimonious
+          name:  parsimonious
+        - title: Intermediate
+          name:  intermediate
+      default: complex
+
+    - name: piChoice
+      title: Prime implicants to keep (e.g. P1, P3)
+      type: String
+      default: ''
+
+    - name: showFiss
+      title: Show the Fiss configuration table
+      type: Bool
+      default: false
+
+    - name: modelKeep
+      title: Solution to keep among alternatives (e.g. M1)
+      type: String
+      default: ''
+
+    - name: rowDom
+      title: Apply row dominance (as in fsQCA)
+      type: Bool
+      default: false
+
+    - name: robIncl
+      title: Other consistency cut-offs (empty = ±0.05)
+      type: String
+      default: ''
+
+    - name: robN
+      title: Other minimum numbers of cases (empty = ±1)
+      type: String
+      default: ''
+
+    - name: robShift
+      title: Calibration shift (%, 0 = none)
+      type: Number
+      min: 0
+      max: 100
+      default: 10
+...

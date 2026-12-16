@@ -1,0 +1,107 @@
+---
+name:  qcarob
+title: QCA robustness
+jrs:   '1.1'
+
+items:
+    - name: rob
+      title: Variation models, each compared with the initial solution
+      type: Table
+      rows: 0
+      columns:
+        - name: model
+          title: Variation model
+          type: text
+        - name: m
+          title: Model
+          type: text
+        - name: solution
+          title: Solution path
+          type: text
+        - name: inclS
+          title: Consistency
+          superTitle: Parameters of fit
+          type: number
+          format: zto
+        - name: covS
+          title: Coverage
+          superTitle: Parameters of fit
+          type: number
+          format: zto
+        - name: rfCov
+          title: RF coverage
+          superTitle: Robustness fit
+          type: number
+          format: zto
+        - name: rfCons
+          title: RF consistency
+          superTitle: Robustness fit
+          type: number
+          format: zto
+        - name: rfMin
+          title: SC min. test set
+          superTitle: Robustness fit
+          type: number
+          format: zto
+        - name: rfMax
+          title: SC max. test set
+          superTitle: Robustness fit
+          type: number
+          format: zto
+      clearWith:
+        - outcome
+        - conditions
+        - varyCond
+        - caseLabels
+        - inclCut
+        - priCut
+        - nCut
+        - solution
+        - calShifts
+        - inclTests
+        - nTests
+
+    - name: comb
+      title: Robustness fit of all the variation models combined
+      type: Table
+      visible: (combine)
+      rows: 0
+      columns:
+        - name: models
+          title: Variation models
+          type: integer
+        - name: rfCov
+          title: RF coverage
+          type: number
+          format: zto
+        - name: rfCons
+          title: RF consistency
+          type: number
+          format: zto
+        - name: rfMin
+          title: SC min. test set
+          type: number
+          format: zto
+        - name: rfMax
+          title: SC max. test set
+          type: number
+          format: zto
+      clearWith:
+        - outcome
+        - conditions
+        - varyCond
+        - caseLabels
+        - inclCut
+        - priCut
+        - nCut
+        - solution
+        - calShifts
+        - inclTests
+        - nTests
+        - combine
+
+    - name: text
+      title: Messages
+      type: Preformatted
+      visible: false
+...

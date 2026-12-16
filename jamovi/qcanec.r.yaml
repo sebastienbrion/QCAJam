@@ -1,0 +1,46 @@
+---
+name:  qcanec
+title: QCA necessity
+jrs:   '1.1'
+
+items:
+    - name: nec
+      title: Necessity analysis
+      type: Table
+      rows: 0
+      columns:
+        - name: cond
+          title: Condition
+          type: text
+        - name: inclN
+          title: Consistency (inclN)
+          type: number
+          format: zto
+          superTitle: Parameters of fit
+        - name: covN
+          title: Coverage (covN)
+          type: number
+          format: zto
+          superTitle: Parameters of fit
+        - name: RoN
+          title: Relevance (RoN)
+          type: number
+          format: zto
+          superTitle: Parameters of fit
+        - name: nec
+          title: Necessary
+          type: text
+      clearWith:
+        - outcome
+        - conditions
+        - negateOutcome
+        - showNegated
+        - inclCut
+        - ronCut
+        - covCut
+
+    - name: text
+      title: Messages
+      type: Preformatted
+      visible: false
+...

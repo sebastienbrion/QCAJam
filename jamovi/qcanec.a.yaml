@@ -1,0 +1,52 @@
+---
+name:  qcanec
+title: QCA necessity
+menuGroup: QCAJam
+version: '1.0.0'
+jas: '1.2'
+
+options:
+    - name: data
+      type: Data
+
+    - name: outcome
+      title: Outcome
+      type: Variable
+      permitted: [numeric, factor]
+
+    - name: conditions
+      title: Conditions
+      type: Variables
+      permitted: [numeric, factor]
+
+    - name: negateOutcome
+      title: Negate the outcome (~outcome)
+      type: Bool
+      default: false
+
+    - name: showNegated
+      title: Include the negated conditions
+      type: Bool
+      default: true
+
+    - name: inclCut
+      title: Consistency (inclN) threshold
+      type: Number
+      min: 0
+      max: 1
+      default: 0.9
+
+    - name: covCut
+      title: Coverage (covN) threshold
+      type: Number
+      min: 0
+      max: 1
+      default: 0.6
+
+    - name: ronCut
+      title: Relevance (RoN) threshold
+      type: Number
+      min: 0
+      max: 1
+      default: 0.5
+...

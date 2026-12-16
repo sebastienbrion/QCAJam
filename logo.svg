@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="256" height="256">
+  <title>QCAJam</title>
+  <defs>
+    <clipPath id="a"><circle cx="38" cy="38" r="26"/></clipPath>
+    <clipPath id="b"><circle cx="62" cy="38" r="26"/></clipPath>
+  </defs>
+  <!-- three overlapping sets (Venn diagram) -->
+  <circle cx="38" cy="38" r="26" fill="#3e6da6" fill-opacity="0.16" stroke="#3e6da6" stroke-width="3.5"/>
+  <circle cx="62" cy="38" r="26" fill="#3e6da6" fill-opacity="0.16" stroke="#3e6da6" stroke-width="3.5"/>
+  <circle cx="50" cy="60" r="26" fill="#e8962e" fill-opacity="0.22" stroke="#e8962e" stroke-width="3.5"/>
+  <!-- the configuration shared by all three sets -->
+  <g clip-path="url(#a)"><g clip-path="url(#b)">
+    <circle cx="50" cy="60" r="26" fill="#e8962e" fill-opacity="0.75"/>
+  </g></g>
+</svg>
