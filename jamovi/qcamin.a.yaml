@@ -117,7 +117,7 @@ options:
       default: ''
 
     - name: robShift
-      title: Calibration shift (%, 0 = none)
+      title: Calibration shift applied to each condition in turn (%, 0 = none)
       type: Number
       min: 0
       max: 100
