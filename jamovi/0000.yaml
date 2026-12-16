@@ -1,7 +1,7 @@
 ---
 title: Qualitative Comparative Analysis (QCA) for jamovi
 name: QCAJam
-version: 0.0.0
+version: 0.9.0
 jms: '1.0'
 authors:
   - Sébastien Brion
@@ -9,8 +9,10 @@ maintainer: Sébastien Brion <sebastienbrion@etik.com>
 date: '1970-01-01'
 type: R
 description: >-
-  More about what it does (maybe more than one line) Use four spaces when
-  indenting paragraphs within the Description.
+  Qualitative Comparative Analysis (QCA) of crisp and fuzzy sets: calibration,
+  necessity, sufficiency with Boolean minimization (complex, parsimonious and
+  intermediate solutions, prime implicant chart, Fiss configuration table) and
+  fit-oriented robustness tests. Built on the QCA and SetMethods R packages.
 analyses:
   - title: QCA calibration
     name: qcacal
