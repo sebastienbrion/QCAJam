@@ -20,7 +20,7 @@ options:
       permitted: [numeric, factor]
 
     - name: varyCond
-      title: Condition to vary (Vm1)
+      title: Condition to vary (Var1)
       type: Variable
       permitted: [numeric, factor]
 
@@ -60,17 +60,17 @@ options:
       default: parsimonious
 
     - name: calShifts
-      title: 'Vm1 - change of the scores of that condition, in % (e.g. -10 10)'
+      title: 'Var1 - change of the scores of that condition, in % (e.g. -10 10)'
       type: String
       default: ''
 
     - name: inclTests
-      title: 'Vm2 - consistency cut-offs to test'
+      title: 'Var2 - consistency cut-offs to test'
       type: String
       default: '0.75'
 
     - name: nTests
-      title: 'Vm3 - minimum numbers of cases to test'
+      title: 'Var3 - minimum numbers of cases to test'
       type: String
       default: ''
 

@@ -61,7 +61,7 @@ children:
         stretchFactor: 1
         children:
           - type: TargetLayoutBox
-            label: Condition to vary (Vm1)
+            label: Condition to vary (Var1)
             children:
               - type: VariablesListBox
                 name: varyCond

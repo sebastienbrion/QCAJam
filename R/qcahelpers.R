@@ -25,6 +25,9 @@ qcaPrepareData <- function(data, vars, caseLabels = NULL) {
             y <- as.numeric(x)
         }
 
+        if (all(is.na(y)))
+            stop("Variable '", v, "' has no value at all.", call. = FALSE)
+
         r <- range(y, na.rm = TRUE)
         if (any(!is.finite(r)) || r[1] < 0 || r[2] > 1) {
             stop("Variable '", v, "' has values outside the 0 to 1 range (observed ",
@@ -41,7 +44,26 @@ qcaPrepareData <- function(data, vars, caseLabels = NULL) {
         out <- qcaSetCaseLabels(out, data[[caseLabels]])
     }
 
+    # listwise deletion: QCA accepts no missing value. The remaining cases keep
+    # their label (or original row number).
+    keep <- stats::complete.cases(out)
+    if (!any(keep))
+        stop("No case has a value on all the selected variables.", call. = FALSE)
+    excluded <- rownames(out)[!keep]
+    out <- out[keep, , drop = FALSE]
+    attr(out, "excluded") <- excluded
+
     out
+}
+
+# The sentence that tells which cases were left out ('' when none was).
+qcaMissingNote <- function(excluded) {
+
+    if (length(excluded) == 0) return("")
+
+    paste0(length(excluded), " case(s) with a missing value on the selected variables ",
+           "left out of the analysis: ", paste(utils::head(excluded, 20), collapse = ", "),
+           if (length(excluded) > 20) ", ..." else "", ".")
 }
 
 
@@ -464,8 +486,8 @@ qcaShiftScores <- function(dat, variable, shift) {
 }
 
 # Fit-oriented robustness (Oana, Schneider & Thomann 2021). Variation models:
-#   Vm1: the scores of one condition changed by each percentage;
-#   Vm2: other consistency cut-offs; Vm3: other minimum numbers of cases.
+#   Var1: the scores of one condition changed by each percentage;
+#   Var2: other consistency cut-offs; Var3: other minimum numbers of cases.
 # Each is compared with the initial solution on its own, and (combine = TRUE)
 # all of them together. rob.fit() gives the coverage and consistency ratios;
 # its set coincidence over several models only uses the first and the last
@@ -476,6 +498,7 @@ qcaRobustness <- function(data, outcome, conds, varyCond = NULL, incl, pri, n, t
 
     vars <- c(conds, outcome)
     base <- qcaPrepareData(data, vars, caseLabels)
+    excluded <- attr(base, "excluded")
 
     # SetMethods looks the outcome up in upper case: work with an upper-case
     # column name for the outcome (it never appears in the solutions).
@@ -499,7 +522,7 @@ qcaRobustness <- function(data, outcome, conds, varyCond = NULL, incl, pri, n, t
 
     if (length(calShifts) > 0) {
         if (is.null(varyCond) || !nzchar(varyCond))
-            stop("A change in % needs a condition to apply to: drag one of your conditions into 'Condition to vary (Vm1)'.", call. = FALSE)
+            stop("A change in % needs a condition to apply to: drag one of your conditions into 'Condition to vary (Var1)'.", call. = FALSE)
         if (!(varyCond %in% conds))
             stop("The condition to vary ('", varyCond, "') must also be one of the conditions of the model.", call. = FALSE)
     }
@@ -508,15 +531,15 @@ qcaRobustness <- function(data, outcome, conds, varyCond = NULL, incl, pri, n, t
     add <- function(label, res, msg = NULL) tests[[length(tests) + 1]] <<- list(label = label, res = res, msg = msg)
 
     for (s in calShifts) {
-        lab <- sprintf("Vm1: %s %+g%%", varyCond, s)
+        lab <- sprintf("Var1: %s %+g%%", varyCond, s)
         d <- tryCatch(qcaShiftScores(base, varyCond, s), error = function(e) e)
         if (inherits(d, "error")) add(lab, NULL, conditionMessage(d))
         else add(lab, qcaMinimizeAt(d, outcome, conds, incl, pri, n, type))
     }
     for (i in inclTests)
-        add(sprintf("Vm2: consistency %g", i), qcaMinimizeAt(base, outcome, conds, i, pri, n, type))
+        add(sprintf("Var2: consistency %g", i), qcaMinimizeAt(base, outcome, conds, i, pri, n, type))
     for (k in nTests)
-        add(sprintf("Vm3: min. cases %g", k), qcaMinimizeAt(base, outcome, conds, incl, pri, k, type))
+        add(sprintf("Var3: min. cases %g", k), qcaMinimizeAt(base, outcome, conds, incl, pri, k, type))
 
     fitOf <- function(f) c(cov = f[1, "RF_cov"], cons = f[1, "RF_cons"],
                            scmin = f[1, "RF_SC_minTS"], scmax = f[1, "RF_SC_maxTS"])
@@ -577,7 +600,7 @@ qcaRobustness <- function(data, outcome, conds, varyCond = NULL, incl, pri, n, t
             rfMax  = if (ok) round(sc(Pmax), 3) else NA_real_)
     }
 
-    list(models = do.call(rbind, rows), combined = comb, tested = length(tests), used = length(targets))
+    list(excluded = excluded, models = do.call(rbind, rows), combined = comb, tested = length(tests), used = length(targets))
 }
 
 

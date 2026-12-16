@@ -21,7 +21,7 @@ qcarobClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
             if (is.character(parsed)) return(stopWith(parsed))
 
             if (length(parsed$shifts) + length(parsed$incl) + length(parsed$n) == 0) {
-                return(stopWith("Enter at least one variation model: Vm1 (change of the scores), Vm2 (consistency) or Vm3 (minimum number of cases)."))
+                return(stopWith("Enter at least one variation model: Var1 (change of the scores), Var2 (consistency) or Var3 (minimum number of cases)."))
             }
 
             res <- tryCatch(
@@ -37,6 +37,8 @@ qcarobClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
             if (is.character(res)) return(stopWith(res))
 
             tab <- self$results$rob
+            missing <- qcaMissingNote(res$excluded)
+            if (nzchar(missing)) tab$setNote("na", missing)
             rows <- res$models
             line <- 0
             for (i in seq_len(nrow(rows))) {

@@ -36,6 +36,9 @@ qcanecClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
                 tab$addRow(rowKey = i, values = as.list(rows[i, , drop = FALSE]))
             }
 
+            missing <- qcaMissingNote(attr(dat, "excluded"))
+            if (nzchar(missing)) tab$setNote("na", missing)
+
             tab$setNote(
                 "def",
                 paste0("A condition is flagged as necessary when its consistency (inclN) is at least ",

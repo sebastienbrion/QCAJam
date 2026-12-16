@@ -82,6 +82,9 @@ qcaminClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
                        ". '?' marks logical remainders.")
             )
 
+            missing <- qcaMissingNote(attr(dat, "excluded"))
+            if (nzchar(missing)) ttab$setNote("na", missing)
+
             # ---- solution
             soltab <- self$results$sol
             soltab$setTitle(paste0(switch(sol,
