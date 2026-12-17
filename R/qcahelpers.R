@@ -824,13 +824,14 @@ qcaFissHtml <- function(rows, pars, conditions, outcome, negateOutcome, dat) {
     paths  <- paths[order(match(paths$model, models)), , drop = FALSE]
 
     centre <- "text-align:center;padding:3px 7px;"
-    left   <- "text-align:left;padding:3px 8px 3px 2px;"
+    left   <- "text-align:left;white-space:nowrap;padding:3px 8px 3px 2px;"
     line   <- "border-top:1px solid #333;"
 
-    cells <- function(values, style = "") paste0(
-        "<td style='", centre, style, "'>", values, "</td>", collapse = "")
-    row <- function(label, values, style = "") paste0(
-        "<tr><td style='", left, style, "'>", label, "</td>", cells(values, style), "</tr>")
+    # 'gap' adds some space before the columns that open a new group
+    row <- function(label, values, style = "", gap = "") paste0(
+        "<tr><td style='", left, style, "'>", label, "</td>",
+        paste0("<td style='", centre, style, gap, "'>", values, "</td>", collapse = ""),
+        "</tr>")
 
     core <- lapply(paths$term, function(term) {
         in_path <- vapply(pars, function(p) all(literals(p) %in% literals(term)), logical(1))
@@ -858,6 +859,18 @@ qcaFissHtml <- function(rows, pars, conditions, outcome, negateOutcome, dat) {
     one_table <- function(k) {
         m <- models[k]
         idx <- which(paths$model == m)
+        # configurations with the same core conditions (Fiss's neutral
+        # permutations) sit side by side and share a number: 1a, 1b, 2
+        key <- vapply(idx, function(i)
+            if (length(core[[i]]$pis)) paste(sort(core[[i]]$literals), collapse = "*")
+            else paste("none", i), "")
+        group <- match(key, unique(key))
+        idx <- idx[order(group)]
+        group <- sort(group)
+        within <- ave(group, group, FUN = seq_along)
+        size <- ave(group, group, FUN = length)
+        labels <- paste0(group, ifelse(size > 1, letters[within], ""))
+        gap <- ifelse(within == 1 & group > 1, "padding-left:18px;", "")
         total <- function(col) num(rows[[col]][rows$model == m & rows$term == "Solution"][1])
         span <- function(label, value, style = "") paste0(
             "<tr><td style='", left, style, "'>", label, "</td><td colspan='", length(idx),
@@ -873,15 +886,15 @@ qcaFissHtml <- function(rows, pars, conditions, outcome, negateOutcome, dat) {
             "<tr><td></td><th colspan='", length(idx), "' style='", centre, line, "'>Outcome: ",
             if (negateOutcome) paste0("~", esc(outcome), " (absent)") else paste0(esc(outcome), " (present)"),
             "</th></tr>",
-            row("Configuration", seq_along(idx), "border-bottom:1px solid #333;"),
+            row("Configuration", labels, "border-bottom:1px solid #333;", gap),
             paste0(vapply(conditions, function(cond)
-                row(esc(cond), vapply(idx, symbol, "", cond = cond)), ""), collapse = ""),
+                row(esc(cond), vapply(idx, symbol, "", cond = cond), gap = gap), ""), collapse = ""),
             # cases whose membership in the configuration is above 0.5
             row("Number of cases", vapply(paths$term[idx], function(term)
-                sum(qcaSolutionScores(term, dat) > 0.5, na.rm = TRUE), numeric(1)), line),
-            row("Consistency", vapply(paths$inclS[idx], num, ""), line),
-            row("Raw coverage", vapply(paths$covS[idx], num, "")),
-            row("Unique coverage", vapply(paths$covU[idx], num, "")),
+                sum(qcaSolutionScores(term, dat) > 0.5, na.rm = TRUE), numeric(1)), line, gap),
+            row("Consistency", vapply(paths$inclS[idx], num, ""), line, gap),
+            row("Raw coverage", vapply(paths$covS[idx], num, ""), gap = gap),
+            row("Unique coverage", vapply(paths$covU[idx], num, ""), gap = gap),
             span("Overall solution consistency", total("inclS"), line),
             span("Overall solution coverage", total("covS")),
             "</table>")
@@ -907,19 +920,26 @@ qcaFissHtml <- function(rows, pars, conditions, outcome, negateOutcome, dat) {
         "</td></tr></table>")
         else paste0("<div>", paste(tables, collapse = either), "</div>")
 
-    html <- paste0(warning, body)
-
     none <- which(vapply(core, function(x) length(x$pis) == 0, logical(1)))
+    permutations <- any(vapply(models, function(m) {
+        keys <- vapply(core[paths$model == m], function(x)
+            paste(sort(x$literals), collapse = "*"), "")
+        anyDuplicated(keys[nzchar(keys)]) > 0
+    }, logical(1)))
 
-    paste0(html,
-        "<p style='font-size:90%;max-width:640px;'>",
+    # a caption takes the width of its table, so the legend cannot stick out
+    paste0(warning,
+        "<table style='border-collapse:collapse;border:none;'>",
+        "<caption style='caption-side:bottom;text-align:left;font-size:90%;padding-top:6px;'>",
         glyph(TRUE, TRUE), " core condition present; ",
         glyph(TRUE, FALSE), " peripheral condition present; ",
         glyph(FALSE, TRUE), " core condition absent; ",
         glyph(FALSE, FALSE), " peripheral condition absent; ",
         "blank: does not matter. Core conditions belong to both the parsimonious and the ",
-        "intermediate solution (Fiss 2011). Parsimonious solution used: ",
+        "intermediate solution (Fiss 2011). ",
+        if (permutations) "Configurations sharing the same core conditions carry the same number (1a, 1b). " else "",
+        "Parsimonious solution used: ",
         esc(paste(pars, collapse = " + ")), ".",
         if (length(none)) " Some configurations contain no prime implicant of it: all their conditions are shown as peripheral." else "",
-        "</p>")
+        "</caption><tr><td style='padding:0;'>", body, "</td></tr></table>")
 }
