@@ -37,6 +37,26 @@ items:
         - piChoice
         - rowDom
 
+    - name: piexpr
+      title: Configurations coded 1
+      type: Table
+      rows: 0
+      columns: []
+      visible: false
+      clearWith:
+        - outcome
+        - conditions
+        - caseLabels
+        - inclCut
+        - priCut
+        - nCut
+        - negateOutcome
+        - solution
+        - dirExp
+        - piChoice
+        - showCoded
+        - rowDom
+
     - name: pisol
       title: Possible solutions of the prime implicant chart
       type: Table
@@ -58,25 +78,6 @@ items:
         - robIncl
         - robN
         - robShift
-
-    - name: piexpr
-      title: Configurations coded 1
-      type: Table
-      rows: 0
-      columns: []
-      visible: false
-      clearWith:
-        - outcome
-        - conditions
-        - caseLabels
-        - inclCut
-        - priCut
-        - nCut
-        - negateOutcome
-        - solution
-        - dirExp
-        - piChoice
-        - rowDom
 
     - name: sol
       title: Solution

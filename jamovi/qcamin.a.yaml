@@ -101,6 +101,11 @@ options:
       type: String
       default: ''
 
+    - name: showCoded
+      title: Show the configurations coded 1
+      type: Bool
+      default: false
+
     - name: rowDom
       title: Apply row dominance (as in fsQCA)
       type: Bool

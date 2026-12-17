@@ -321,6 +321,6 @@ qcaminClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
             for (i in seq_len(nrow(chart$expr))) {
                 etab$addRow(rowKey = i, values = as.list(chart$expr[i, , drop = FALSE]))
             }
-            etab$setVisible(TRUE)
+            etab$setVisible(self$options$showCoded)
         })
 )

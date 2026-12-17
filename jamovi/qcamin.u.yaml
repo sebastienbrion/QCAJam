@@ -88,6 +88,8 @@ children:
         margin: large
         children:
           - type: CheckBox
+            name: showCoded
+          - type: CheckBox
             name: rowDom
           - type: TextBox
             name: piChoice

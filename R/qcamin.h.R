@@ -19,6 +19,7 @@ qcaminOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             piChoice = "",
             showFiss = FALSE,
             modelKeep = "",
+            showCoded = FALSE,
             rowDom = FALSE,
             robIncl = "",
             robN = "",
@@ -113,6 +114,10 @@ qcaminOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "modelKeep",
                 modelKeep,
                 default="")
+            private$..showCoded <- jmvcore::OptionBool$new(
+                "showCoded",
+                showCoded,
+                default=FALSE)
             private$..rowDom <- jmvcore::OptionBool$new(
                 "rowDom",
                 rowDom,
@@ -145,6 +150,7 @@ qcaminOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..piChoice)
             self$.addOption(private$..showFiss)
             self$.addOption(private$..modelKeep)
+            self$.addOption(private$..showCoded)
             self$.addOption(private$..rowDom)
             self$.addOption(private$..robIncl)
             self$.addOption(private$..robN)
@@ -164,6 +170,7 @@ qcaminOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         piChoice = function() private$..piChoice$value,
         showFiss = function() private$..showFiss$value,
         modelKeep = function() private$..modelKeep$value,
+        showCoded = function() private$..showCoded$value,
         rowDom = function() private$..rowDom$value,
         robIncl = function() private$..robIncl$value,
         robN = function() private$..robN$value,
@@ -182,6 +189,7 @@ qcaminOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..piChoice = NA,
         ..showFiss = NA,
         ..modelKeep = NA,
+        ..showCoded = NA,
         ..rowDom = NA,
         ..robIncl = NA,
         ..robN = NA,
@@ -194,8 +202,8 @@ qcaminResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     active = list(
         ttable = function() private$.items[["ttable"]],
         pichart = function() private$.items[["pichart"]],
-        pisol = function() private$.items[["pisol"]],
         piexpr = function() private$.items[["piexpr"]],
+        pisol = function() private$.items[["pisol"]],
         sol = function() private$.items[["sol"]],
         fiss = function() private$.items[["fiss"]],
         text = function() private$.items[["text"]]),
@@ -241,6 +249,26 @@ qcaminResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "rowDom")))
             self$add(jmvcore::Table$new(
                 options=options,
+                name="piexpr",
+                title="Configurations coded 1",
+                rows=0,
+                columns=list(),
+                visible=FALSE,
+                clearWith=list(
+                    "outcome",
+                    "conditions",
+                    "caseLabels",
+                    "inclCut",
+                    "priCut",
+                    "nCut",
+                    "negateOutcome",
+                    "solution",
+                    "dirExp",
+                    "piChoice",
+                    "showCoded",
+                    "rowDom")))
+            self$add(jmvcore::Table$new(
+                options=options,
                 name="pisol",
                 title="Possible solutions of the prime implicant chart",
                 rows=0,
@@ -261,25 +289,6 @@ qcaminResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "robIncl",
                     "robN",
                     "robShift")))
-            self$add(jmvcore::Table$new(
-                options=options,
-                name="piexpr",
-                title="Configurations coded 1",
-                rows=0,
-                columns=list(),
-                visible=FALSE,
-                clearWith=list(
-                    "outcome",
-                    "conditions",
-                    "caseLabels",
-                    "inclCut",
-                    "priCut",
-                    "nCut",
-                    "negateOutcome",
-                    "solution",
-                    "dirExp",
-                    "piChoice",
-                    "rowDom")))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="sol",
@@ -398,6 +407,7 @@ qcaminBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param piChoice .
 #' @param showFiss .
 #' @param modelKeep .
+#' @param showCoded .
 #' @param rowDom .
 #' @param robIncl .
 #' @param robN .
@@ -406,8 +416,8 @@ qcaminBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' \tabular{llllll}{
 #'   \code{results$ttable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$pichart} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$pisol} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$piexpr} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$pisol} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$sol} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$fiss} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$text} \tab \tab \tab \tab \tab a preformatted \cr
@@ -435,6 +445,7 @@ qcamin <- function(
     piChoice = "",
     showFiss = FALSE,
     modelKeep = "",
+    showCoded = FALSE,
     rowDom = FALSE,
     robIncl = "",
     robN = "",
@@ -468,6 +479,7 @@ qcamin <- function(
         piChoice = piChoice,
         showFiss = showFiss,
         modelKeep = modelKeep,
+        showCoded = showCoded,
         rowDom = rowDom,
         robIncl = robIncl,
         robN = robN,
