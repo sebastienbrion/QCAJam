@@ -869,7 +869,7 @@ qcaFissHtml <- function(rows, pars, conditions, outcome, negateOutcome, dat) {
         paste0(
             "<table style='display:inline-table;vertical-align:middle;border-collapse:collapse;",
             "border-top:2px solid #333;border-bottom:2px solid #333;margin:4px 0;'>",
-            "<tr><th colspan='", length(idx) + 1, "' style='", centre, "'>", title, "</th></tr>",
+            "<tr><td></td><th colspan='", length(idx), "' style='", centre, "'>", title, "</th></tr>",
             "<tr><td></td><th colspan='", length(idx), "' style='", centre, line, "'>Outcome: ",
             if (negateOutcome) paste0("~", esc(outcome), " (absent)") else paste0(esc(outcome), " (present)"),
             "</th></tr>",
