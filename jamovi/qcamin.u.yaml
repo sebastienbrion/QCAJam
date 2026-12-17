@@ -107,6 +107,19 @@ children:
             name: robShift
             format: number
   - type: CollapseBox
+    label: Deviant cases
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: showDeviant
+          - type: CheckBox
+            name: onlyKind
+            enable: (showDeviant)
+  - type: CollapseBox
     label: Graphical representation (Fiss table, intermediate solution)
     collapsed: true
     stretchFactor: 1

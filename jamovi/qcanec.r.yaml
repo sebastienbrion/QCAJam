@@ -5,6 +5,7 @@ jrs:   '1.1'
 
 items:
     - name: nec
+      refs: dusa2019
       title: Necessity analysis
       type: Table
       rows: 0

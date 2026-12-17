@@ -183,6 +183,25 @@ qcaminClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
                     "kept",
                     "Restricted to the prime implicants chosen in the chart above. This choice is the researcher's and has to be justified theoretically.")
             }
+            # ---- deviant cases of the solution(s) displayed above
+            if (self$options$showDeviant) {
+                devtab <- self$results$deviant
+                drows <- qcaDeviantRows(srows, dat, outcome, self$options$negateOutcome)
+                if (self$options$onlyKind) {
+                    drows <- drows[drows$type != "Consistency in degree", , drop = FALSE]
+                    devtab$setNote("kind", "Only deviance in kind is listed (consistency in kind and coverage); cases deviant in degree are hidden.")
+                }
+                for (i in seq_len(nrow(drows))) {
+                    devtab$addRow(rowKey = i, values = as.list(drows[i, , drop = FALSE]))
+                }
+                devtab$setNote("def", paste0(
+                    "After Schneider & Rohlfing (2013). Consistency in kind: X > 0.5 but Y < 0.5. ",
+                    "Consistency in degree: X and Y above 0.5 but X > Y; such a case does not contradict the sufficiency relation in kind (it is in the configuration and in the outcome), it only lowers consistency, the more so the larger the gap. Coverage: Y > 0.5 but ",
+                    "membership in the whole solution below 0.5 (X is then that membership).",
+                    if (self$options$negateOutcome) paste0(" Y is the membership in ~", outcome, ".") else ""))
+                if (nrow(drows) == 0)
+                    devtab$setNote("none", if (self$options$onlyKind) "No case is deviant in kind." else "No deviant case.")
+            }
             # ---- Fiss configuration table (intermediate solution only)
             if (sol == "intermediate" && self$options$showFiss) {
                 one <- if (length(chartres$solution) == 1) 1L else keep

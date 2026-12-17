@@ -20,6 +20,8 @@ qcaminOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             showFiss = FALSE,
             modelKeep = "",
             showCoded = FALSE,
+            showDeviant = FALSE,
+            onlyKind = FALSE,
             rowDom = FALSE,
             robIncl = "",
             robN = "",
@@ -118,6 +120,14 @@ qcaminOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "showCoded",
                 showCoded,
                 default=FALSE)
+            private$..showDeviant <- jmvcore::OptionBool$new(
+                "showDeviant",
+                showDeviant,
+                default=FALSE)
+            private$..onlyKind <- jmvcore::OptionBool$new(
+                "onlyKind",
+                onlyKind,
+                default=FALSE)
             private$..rowDom <- jmvcore::OptionBool$new(
                 "rowDom",
                 rowDom,
@@ -151,6 +161,8 @@ qcaminOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..showFiss)
             self$.addOption(private$..modelKeep)
             self$.addOption(private$..showCoded)
+            self$.addOption(private$..showDeviant)
+            self$.addOption(private$..onlyKind)
             self$.addOption(private$..rowDom)
             self$.addOption(private$..robIncl)
             self$.addOption(private$..robN)
@@ -171,6 +183,8 @@ qcaminOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         showFiss = function() private$..showFiss$value,
         modelKeep = function() private$..modelKeep$value,
         showCoded = function() private$..showCoded$value,
+        showDeviant = function() private$..showDeviant$value,
+        onlyKind = function() private$..onlyKind$value,
         rowDom = function() private$..rowDom$value,
         robIncl = function() private$..robIncl$value,
         robN = function() private$..robN$value,
@@ -190,6 +204,8 @@ qcaminOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..showFiss = NA,
         ..modelKeep = NA,
         ..showCoded = NA,
+        ..showDeviant = NA,
+        ..onlyKind = NA,
         ..rowDom = NA,
         ..robIncl = NA,
         ..robN = NA,
@@ -205,6 +221,7 @@ qcaminResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         piexpr = function() private$.items[["piexpr"]],
         pisol = function() private$.items[["pisol"]],
         sol = function() private$.items[["sol"]],
+        deviant = function() private$.items[["deviant"]],
         fiss = function() private$.items[["fiss"]],
         text = function() private$.items[["text"]]),
     private = list(),
@@ -292,6 +309,7 @@ qcaminResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Table$new(
                 options=options,
                 name="sol",
+                refs="dusa2019",
                 title="Solution",
                 rows=0,
                 columns=list(
@@ -344,6 +362,56 @@ qcaminResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "piChoice",
                     "rowDom",
                     "modelKeep")))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="deviant",
+                title="Deviant cases",
+                rows=0,
+                visible="(showDeviant)",
+                columns=list(
+                    list(
+                        `name`="model", 
+                        `title`="Model", 
+                        `type`="text", 
+                        `combineBelow`=TRUE),
+                    list(
+                        `name`="type", 
+                        `title`="Type of deviance", 
+                        `type`="text", 
+                        `combineBelow`=TRUE),
+                    list(
+                        `name`="term", 
+                        `title`="Configuration", 
+                        `type`="text"),
+                    list(
+                        `name`="case", 
+                        `title`="Case", 
+                        `type`="text"),
+                    list(
+                        `name`="x", 
+                        `title`="Membership (X)", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="y", 
+                        `title`="Outcome (Y)", 
+                        `type`="number", 
+                        `format`="zto")),
+                clearWith=list(
+                    "outcome",
+                    "conditions",
+                    "caseLabels",
+                    "inclCut",
+                    "priCut",
+                    "nCut",
+                    "negateOutcome",
+                    "solution",
+                    "dirExp",
+                    "piChoice",
+                    "rowDom",
+                    "modelKeep",
+                    "showDeviant",
+                    "onlyKind")))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="fiss",
@@ -408,6 +476,8 @@ qcaminBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param showFiss .
 #' @param modelKeep .
 #' @param showCoded .
+#' @param showDeviant .
+#' @param onlyKind .
 #' @param rowDom .
 #' @param robIncl .
 #' @param robN .
@@ -419,6 +489,7 @@ qcaminBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$piexpr} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$pisol} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$sol} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$deviant} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$fiss} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$text} \tab \tab \tab \tab \tab a preformatted \cr
 #' }
@@ -446,6 +517,8 @@ qcamin <- function(
     showFiss = FALSE,
     modelKeep = "",
     showCoded = FALSE,
+    showDeviant = FALSE,
+    onlyKind = FALSE,
     rowDom = FALSE,
     robIncl = "",
     robN = "",
@@ -480,6 +553,8 @@ qcamin <- function(
         showFiss = showFiss,
         modelKeep = modelKeep,
         showCoded = showCoded,
+        showDeviant = showDeviant,
+        onlyKind = onlyKind,
         rowDom = rowDom,
         robIncl = robIncl,
         robN = robN,

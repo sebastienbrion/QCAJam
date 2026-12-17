@@ -101,6 +101,7 @@ qcanecResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Table$new(
                 options=options,
                 name="nec",
+                refs="dusa2019",
                 title="Necessity analysis",
                 rows=0,
                 columns=list(

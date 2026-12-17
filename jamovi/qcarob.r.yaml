@@ -5,6 +5,7 @@ jrs:   '1.1'
 
 items:
     - name: rob
+      refs: dusa2019
       title: Variation models, each compared with the initial solution
       type: Table
       rows: 0

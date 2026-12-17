@@ -808,6 +808,41 @@ qcaSolutionTests <- function(solutions, dat, outcome, conditions, negateOutcome,
          inclTests = inclTests, nTests = nTests)
 }
 
+# ---- Deviant cases (Schneider & Rohlfing, 2013) ------------------------------
+
+# 'rows' is the output of qcaSolutionRows(); one line per deviant case and
+# configuration, model by model
+qcaDeviantRows <- function(rows, dat, outcome, negateOutcome) {
+
+    y <- dat[[outcome]]
+    if (negateOutcome) y <- 1 - y
+
+    lines <- function(m, type, term, x, which) if (any(which)) data.frame(
+        model = m, type = type, term = term, case = rownames(dat)[which],
+        x = x[which], y = y[which], stringsAsFactors = FALSE)
+
+    out <- list()
+    for (m in unique(rows$model)) {
+        terms <- rows$term[rows$model == m & rows$term != "Solution"]
+        if (length(terms) == 0) next
+        scores <- lapply(terms, qcaSolutionScores, dat = dat)
+        kind <- Map(function(t, x) lines(m, "Consistency in kind", t, x, x > 0.5 & y < 0.5),
+                    terms, scores)
+        degree <- Map(function(t, x) lines(m, "Consistency in degree", t, x, x > 0.5 & y > 0.5 & x > y),
+                      terms, scores)
+        sx <- qcaSolutionScores(terms, dat)
+        cover <- lines(m, "Coverage", "(none)", sx, y > 0.5 & sx < 0.5)
+        out <- c(out, unname(kind), unname(degree), list(cover))
+    }
+
+    out <- do.call(rbind, out)
+    if (is.null(out))
+        out <- data.frame(model = character(), type = character(), term = character(),
+                          case = character(), x = numeric(), y = numeric())
+    rownames(out) <- NULL
+    out
+}
+
 # ---- Configuration table after Fiss (2011) ----------------------------------
 
 # 'rows' is the output of qcaSolutionRows() (intermediate solutions), 'pars' the

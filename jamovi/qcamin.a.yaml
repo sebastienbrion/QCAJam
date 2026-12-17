@@ -106,6 +106,16 @@ options:
       type: Bool
       default: false
 
+    - name: showDeviant
+      title: Show the deviant cases
+      type: Bool
+      default: false
+
+    - name: onlyKind
+      title: Show only deviance in kind
+      type: Bool
+      default: false
+
     - name: rowDom
       title: Apply row dominance (as in fsQCA)
       type: Bool

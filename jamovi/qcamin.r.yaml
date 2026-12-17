@@ -80,6 +80,7 @@ items:
         - robShift
 
     - name: sol
+      refs: dusa2019
       title: Solution
       type: Table
       rows: 0
@@ -126,6 +127,50 @@ items:
         - piChoice
         - rowDom
         - modelKeep
+
+    - name: deviant
+      title: Deviant cases
+      type: Table
+      rows: 0
+      visible: (showDeviant)
+      columns:
+        - name: model
+          title: Model
+          type: text
+          combineBelow: true
+        - name: type
+          title: Type of deviance
+          type: text
+          combineBelow: true
+        - name: term
+          title: Configuration
+          type: text
+        - name: case
+          title: Case
+          type: text
+        - name: x
+          title: Membership (X)
+          type: number
+          format: zto
+        - name: y
+          title: Outcome (Y)
+          type: number
+          format: zto
+      clearWith:
+        - outcome
+        - conditions
+        - caseLabels
+        - inclCut
+        - priCut
+        - nCut
+        - negateOutcome
+        - solution
+        - dirExp
+        - piChoice
+        - rowDom
+        - modelKeep
+        - showDeviant
+        - onlyKind
 
     - name: fiss
       title: Configurations (Fiss notation)

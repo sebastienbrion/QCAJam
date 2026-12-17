@@ -5,6 +5,7 @@ jrs:   '1.1'
 
 items:
     - name: summary
+      refs: dusa2019
       title: Calibration summary
       type: Table
       rows: 2
