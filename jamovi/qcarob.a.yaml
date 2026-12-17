@@ -57,7 +57,7 @@ options:
           name: complex
         - title: Parsimonious
           name: parsimonious
-      default: parsimonious
+      default: complex
 
     - name: calShifts
       title: 'Var1 - change of the scores of that condition, in % (e.g. -10 10)'

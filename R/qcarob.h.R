@@ -13,7 +13,7 @@ qcarobOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             inclCut = 0.8,
             priCut = 0.5,
             nCut = 1,
-            solution = "parsimonious",
+            solution = "complex",
             calShifts = "",
             inclTests = "0.75",
             nTests = "",
@@ -73,7 +73,7 @@ qcarobOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=list(
                     "complex",
                     "parsimonious"),
-                default="parsimonious")
+                default="complex")
             private$..calShifts <- jmvcore::OptionString$new(
                 "calShifts",
                 calShifts,
@@ -322,7 +322,7 @@ qcarob <- function(
     inclCut = 0.8,
     priCut = 0.5,
     nCut = 1,
-    solution = "parsimonious",
+    solution = "complex",
     calShifts = "",
     inclTests = "0.75",
     nTests = "",
