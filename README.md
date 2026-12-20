@@ -2,6 +2,8 @@
 
 Qualitative Comparative Analysis (QCA) of crisp and fuzzy sets in [jamovi](https://www.jamovi.org), built on the R package [QCA](https://cran.r-project.org/package=QCA).
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25458874.svg)](https://doi.org/10.5281/zenodo.25458874)
+
 Version 0.9.0 (beta). Please check important results against another QCA tool before publishing them.
 
 ## Analyses
@@ -87,9 +89,9 @@ Outcome: `SURV` (survival of democracy). Conditions: `DEV`, `URB`, `LIT`, `IND`,
 
 If you use QCAJam in your work, please cite it:
 
-> Brion, S. (2026). *QCAJam: Qualitative Comparative Analysis (QCA) for jamovi* (version 0.9.0) [Computer software]. https://github.com/sebastienbrion/QCAJam
+> Brion, S. (2026). *QCAJam: Qualitative Comparative Analysis (QCA) for jamovi* (version 0.9.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25458875
 
-GitHub also offers the ready-made reference (BibTeX, APA) in the *Cite this repository* box, built from [CITATION.cff](CITATION.cff).
+The DOI above is that of version 0.9.0; the DOI [10.5281/zenodo.25458874](https://doi.org/10.5281/zenodo.25458874) always points to the latest version. GitHub also offers the ready-made reference (BibTeX, APA) in the *Cite this repository* box, built from [CITATION.cff](CITATION.cff).
 
 QCAJam computes everything with the R package **QCA**, so please cite it as well (Dușa 2019, listed above). Cite Oana & Schneider (2021) when you report the robustness analysis, García-Castro & Ariño (2016) for the panel data diagnostics, Fiss (2011) for the configuration table and Schneider & Rohlfing (2013) for deviant cases.
 
