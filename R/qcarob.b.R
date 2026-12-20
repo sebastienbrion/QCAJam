@@ -64,7 +64,7 @@ qcarobClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
             tab$setNote(
                 "fit",
                 paste0("Each variation model changes one thing and is compared with the initial solution ",
-                       "(SetMethods::rob.fit). RF coverage and RF consistency: ratios of the fit parameters ",
+                       "(Oana & Schneider 2021). RF coverage and RF consistency: ratios of the fit parameters ",
                        "(1 = no loss); SC: set coincidence with the initial solution (1 = identical). ",
                        "Each row of 'Solution path' is one sufficient path (they are joined by 'or'); ",
                        "M1, M2... are alternative models. ",

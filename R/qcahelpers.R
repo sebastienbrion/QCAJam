@@ -412,7 +412,7 @@ qcaSolutionRows <- function(res, type = "complex", keep = NULL) {
 
 
 # ---------------------------------------------------------------------------
-# Robustness of a QCA solution to analytic choices (SetMethods::rob.fit).
+# Robustness of a QCA solution to analytic choices (fit-oriented robustness).
 # ---------------------------------------------------------------------------
 
 # Parses "0.75, 0.85" or "0,75;0,85" into numbers; stops on anything else.
@@ -500,13 +500,34 @@ qcaShiftScores <- function(dat, variable, shift) {
     dat
 }
 
+# Membership of the cases in a solution model: the union of its paths.
+qcaSolutionMembership <- function(tgt, dat, model = 1) {
+    qcaSolutionScores(tgt$solution[[model]], dat)
+}
+
+# Fit-oriented robustness parameters (Oana & Schneider 2021, equations 1 to 4).
+#   IS: membership in the initial solution; TSmin / TSmax: membership in the
+#   minimal (intersection) and maximal (union) test set; y: the outcome.
+#   The robust core is RC = IS and minTS.
+qcaRobustnessFit <- function(IS, TSmin, TSmax, y) {
+
+    RC   <- pmin(IS, TSmin)
+    cons <- function(x) sum(pmin(x, y)) / sum(x)
+    cov  <- function(x) sum(pmin(x, y)) / sum(y)
+    sc   <- function(a, b) sum(pmin(a, b)) / sum(pmax(a, b))
+
+    c(cov   = cov(RC) / cov(IS),        # equation 2
+      cons  = cons(IS) / cons(RC),      # equation 1
+      scmin = sc(IS, TSmin),            # equation 3 (its numerator is sum(RC))
+      scmax = sc(IS, TSmax))            # equation 4
+}
+
 # Fit-oriented robustness (Oana, Schneider & Thomann 2021). Variation models:
 #   Var1: the scores of one condition changed by each percentage;
 #   Var2: other consistency cut-offs; Var3: other minimum numbers of cases.
 # Each is compared with the initial solution on its own, and (combine = TRUE)
-# all of them together. rob.fit() gives the coverage and consistency ratios;
-# its set coincidence over several models only uses the first and the last
-# one, so the two coincidence indices are recomputed here over all the models.
+# all of them together. The four fit parameters are computed here from the
+# equations of the article (no other package is needed).
 qcaRobustness <- function(data, outcome, conds, varyCond = NULL, incl, pri, n, type,
                           calShifts = numeric(), inclTests = numeric(),
                           nTests = numeric(), caseLabels = NULL, combine = FALSE) {
@@ -514,15 +535,6 @@ qcaRobustness <- function(data, outcome, conds, varyCond = NULL, incl, pri, n, t
     vars <- c(conds, outcome)
     base <- qcaPrepareData(data, vars, caseLabels)
     excluded <- attr(base, "excluded")
-
-    # SetMethods looks the outcome up in upper case: work with an upper-case
-    # column name for the outcome (it never appears in the solutions).
-    oname <- toupper(make.names(outcome))
-    while (oname %in% names(base) && oname != outcome) oname <- paste0(oname, "_OUT")
-    if (oname != outcome) {
-        names(base)[names(base) == outcome] <- oname
-        outcome <- oname
-    }
 
     init <- qcaMinimizeAt(base, outcome, conds, incl, pri, n, type)
     initTarget <- qcaRobTarget(init, type)
@@ -542,22 +554,24 @@ qcaRobustness <- function(data, outcome, conds, varyCond = NULL, incl, pri, n, t
             stop("The condition to vary ('", varyCond, "') must also be one of the conditions of the model.", call. = FALSE)
     }
 
+    IS <- qcaSolutionMembership(initTarget, base)
+    y  <- base[[outcome]]
+
+    # each test keeps its own data: the scores differ in a Var1 test
     tests <- list()
-    add <- function(label, res, msg = NULL) tests[[length(tests) + 1]] <<- list(label = label, res = res, msg = msg)
+    add <- function(label, res, msg = NULL, dat = base)
+        tests[[length(tests) + 1]] <<- list(label = label, res = res, msg = msg, dat = dat)
 
     for (s in calShifts) {
         lab <- sprintf("Var1: %s %+g%%", varyCond, s)
         d <- tryCatch(qcaShiftScores(base, varyCond, s), error = function(e) e)
         if (inherits(d, "error")) add(lab, NULL, conditionMessage(d))
-        else add(lab, qcaMinimizeAt(d, outcome, conds, incl, pri, n, type))
+        else add(lab, qcaMinimizeAt(d, outcome, conds, incl, pri, n, type), dat = d)
     }
     for (i in inclTests)
         add(sprintf("Var2: consistency %g", i), qcaMinimizeAt(base, outcome, conds, i, pri, n, type))
     for (k in nTests)
         add(sprintf("Var3: min. cases %g", k), qcaMinimizeAt(base, outcome, conds, incl, pri, k, type))
-
-    fitOf <- function(f) c(cov = f[1, "RF_cov"], cons = f[1, "RF_cons"],
-                           scmin = f[1, "RF_SC_minTS"], scmax = f[1, "RF_SC_maxTS"])
 
     solFit <- function(tgt) {
         sc <- tgt$IC$sol.incl.cov
@@ -581,38 +595,23 @@ qcaRobustness <- function(data, outcome, conds, varyCond = NULL, incl, pri, n, t
                 rep(NA_real_, 2), rep(NA_real_, 4))
             next
         }
-        f <- tryCatch(suppressWarnings(SetMethods::rob.fit(test_sol = tgt, initial_sol = initTarget, outcome = outcome)),
-                      error = function(e) NULL)
-        rows[[length(rows) + 1]] <- row(t$label, qcaSolutionText(t$res, type), solFit(tgt),
-                                        if (is.null(f)) rep(NA_real_, 4) else fitOf(f))
-        targets[[length(targets) + 1]] <- tgt
+        ts <- tryCatch(qcaSolutionMembership(tgt, t$dat), error = function(e) NULL)
+        f <- if (is.null(ts)) rep(NA_real_, 4) else unname(qcaRobustnessFit(IS, ts, ts, y))
+        rows[[length(rows) + 1]] <- row(t$label, qcaSolutionText(t$res, type), solFit(tgt), f)
+        if (!is.null(ts)) targets[[length(targets) + 1]] <- ts
     }
 
     comb <- NULL
     if (combine && length(targets) >= 1) {
 
-        f <- tryCatch(suppressWarnings(SetMethods::rob.fit(test_sol = targets, initial_sol = initTarget, outcome = outcome)),
-                      error = function(e) NULL)
-
-        pim <- function(t) tryCatch(
-            suppressWarnings(SetMethods::pimdata(results = t, outcome = outcome)$solution_formula),
-            error = function(e) NULL)
-        P1 <- pim(initTarget)
-        Ps <- lapply(targets, pim)
-        ok <- !is.null(P1) && !any(vapply(Ps, is.null, logical(1)))
-        if (ok) {
-            Pmin <- Reduce(pmin, Ps)
-            Pmax <- Reduce(pmax, Ps)
-        }
-        sc <- function(P) if (ok) sum(pmin(P1, P)) / sum(pmax(P1, P)) else NA_real_
-
+        f <- qcaRobustnessFit(IS, Reduce(pmin, targets), Reduce(pmax, targets), y)
         comb <- data.frame(
             stringsAsFactors = FALSE,
             models = length(targets),
-            rfCov  = if (is.null(f)) NA_real_ else unname(round(f[1, "RF_cov"], 3)),
-            rfCons = if (is.null(f)) NA_real_ else unname(round(f[1, "RF_cons"], 3)),
-            rfMin  = if (ok) round(sc(Pmin), 3) else NA_real_,
-            rfMax  = if (ok) round(sc(Pmax), 3) else NA_real_)
+            rfCov  = unname(round(f["cov"], 3)),
+            rfCons = unname(round(f["cons"], 3)),
+            rfMin  = unname(round(f["scmin"], 3)),
+            rfMax  = unname(round(f["scmax"], 3)))
     }
 
     list(excluded = excluded, models = do.call(rbind, rows), combined = comb, tested = length(tests), used = length(targets))

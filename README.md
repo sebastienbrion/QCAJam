@@ -1,6 +1,6 @@
 # QCAJam
 
-Qualitative Comparative Analysis (QCA) of crisp and fuzzy sets in [jamovi](https://www.jamovi.org), built on the R packages [QCA](https://cran.r-project.org/package=QCA) and [SetMethods](https://cran.r-project.org/package=SetMethods).
+Qualitative Comparative Analysis (QCA) of crisp and fuzzy sets in [jamovi](https://www.jamovi.org), built on the R package [QCA](https://cran.r-project.org/package=QCA).
 
 Version 0.9.0 (beta). Please check important results against another QCA tool before publishing them.
 
@@ -61,14 +61,14 @@ Outcome: `SURV` (survival of democracy). Conditions: `DEV`, `URB`, `LIT`, `IND`,
 ## References
 
 - Dușa, A. (2019). *QCA with R. A comprehensive resource*. Springer.
-- Oana, I.-E., & Schneider, C. Q. (2018). SetMethods: An add-on R package for advanced QCA. *The R Journal, 10*(1), 507-533.
+- Oana, I.-E., & Schneider, C. Q. (2021). A robustness test protocol for applied QCA: Theory and R software application. *Sociological Methods & Research*. https://doi.org/10.1177/00491241211036158
 - Oana, I.-E., Schneider, C. Q., & Thomann, E. (2021). *Qualitative Comparative Analysis using R: A beginner's guide*. Cambridge University Press.
 - Fiss, P. C. (2011). Building better causal theories: A fuzzy set approach to typologies in organization research. *Academy of Management Journal, 54*(2), 393-420.
 - Ragin, C. C. (2008). *Redesigning social inquiry: Fuzzy sets and beyond*. University of Chicago Press.
 - Baumgartner, M., & Thiem, A. (2017). Model ambiguities in configurational comparative research. *Sociological Methods & Research, 46*(4), 954-987.
 - Parkkinen, V.-P., & Baumgartner, M. (2023). Robustness and model selection in configurational causal modeling. *Sociological Methods & Research, 52*(1), 176-208.
 
-Please cite the QCA and SetMethods packages when you report results obtained with QCAJam.
+Please cite the QCA package and, for the robustness analysis, Oana & Schneider (2021) when you report results obtained with QCAJam.
 
 ## Author and licence
 

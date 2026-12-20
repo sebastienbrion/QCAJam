@@ -6,9 +6,9 @@ Author: Sébastien Brion
 Maintainer: Sébastien Brion <sebastienbrion@etik.com>
 Description: Calibration, necessity analysis, sufficiency analysis with Boolean
     minimization of crisp and fuzzy sets, and fit-oriented robustness tests,
-    built on the QCA and SetMethods R packages.
+    built on the QCA R package.
 License: GPL (>= 3)
 Encoding: UTF-8
 LazyData: true
-Imports: jmvcore (>= 0.8.5), R6, QCA, SetMethods
+Imports: jmvcore (>= 0.8.5), R6, QCA
 

@@ -12,7 +12,7 @@ description: >-
   Qualitative Comparative Analysis (QCA) of crisp and fuzzy sets: calibration,
   necessity, sufficiency with Boolean minimization (complex, parsimonious and
   intermediate solutions, prime implicant chart, Fiss configuration table) and
-  fit-oriented robustness tests. Built on the QCA and SetMethods R packages.
+  fit-oriented robustness tests. Built on the QCA R package.
 analyses:
   - title: QCA calibration
     name: qcacal
