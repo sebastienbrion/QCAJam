@@ -1,7 +1,7 @@
 Package: QCAJam
 Type: Package
 Title: Qualitative Comparative Analysis (QCA) for jamovi
-Version: 0.9.0
+Version: 0.9.1
 Author: Sébastien Brion
 Maintainer: Sébastien Brion <sebastienbrion@etik.com>
 Description: Calibration, necessity analysis, sufficiency analysis with Boolean

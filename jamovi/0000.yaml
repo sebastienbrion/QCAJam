@@ -1,7 +1,7 @@
 ---
 title: Qualitative Comparative Analysis (QCA) for jamovi
 name: QCAJam
-version: 0.9.0
+version: 0.9.1
 jms: '1.0'
 authors:
   - Sébastien Brion

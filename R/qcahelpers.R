@@ -7,6 +7,16 @@
 # ordinal columns arrive as factors, whose labels must be read, not their codes.
 qcaPrepareData <- function(data, vars, caseLabels = NULL, panel = NULL) {
 
+    # QCA writes the solutions as expressions (A*~B + C): the names of the
+    # variables must be plain (a letter first, then letters, digits, '.', '_' or
+    # '-'); spaces, accents or symbols such as * ~ + would break the analysis.
+    bad <- vars[!grepl("^[A-Za-z][A-Za-z0-9._-]*$", vars)]
+    if (length(bad) > 0)
+        stop("Variable name(s) not accepted by QCA: ", paste0("'", bad, "'", collapse = ", "),
+             ". Names must start with a letter and contain only letters without accents, digits, ",
+             "'.', '_' or '-' (no space or symbol). Rename the variable(s) in the jamovi data tab.",
+             call. = FALSE)
+
     out <- list()
 
     for (v in vars) {

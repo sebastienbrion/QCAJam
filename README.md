@@ -4,7 +4,7 @@ Qualitative Comparative Analysis (QCA) of crisp and fuzzy sets in [jamovi](https
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25458874.svg)](https://doi.org/10.5281/zenodo.25458874)
 
-Version 0.9.0 (beta). Please check important results against another QCA tool before publishing them.
+Version 0.9.1 (beta). Please check important results against another QCA tool before publishing them.
 
 ## Analyses
 
@@ -48,6 +48,7 @@ jmvtools::install()
 ## Data
 
 - Conditions and outcome are set membership scores between 0 and 1. Use **QCA calibration** first for raw variables.
+- Names of the conditions and of the outcome must start with a letter and contain only letters without accents, digits, `.`, `_` or `-` (no space or symbol): QCA writes the solutions as expressions. Rename the variables in jamovi otherwise; the module says which ones.
 - Cases with a missing value on a variable of the analysis are left out, and listed under the results.
 
 ## Example
