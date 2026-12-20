@@ -5,7 +5,7 @@
 # Set-membership data: crisp (0/1) and fuzzy (0 to 1) variables can be mixed,
 # whatever their jamovi type (nominal, ordinal or continuous). Nominal and
 # ordinal columns arrive as factors, whose labels must be read, not their codes.
-qcaPrepareData <- function(data, vars, caseLabels = NULL) {
+qcaPrepareData <- function(data, vars, caseLabels = NULL, panel = NULL) {
 
     out <- list()
 
@@ -47,11 +47,26 @@ qcaPrepareData <- function(data, vars, caseLabels = NULL) {
     # listwise deletion: QCA accepts no missing value. The remaining cases keep
     # their label (or original row number).
     keep <- stats::complete.cases(out)
+    # panel data: a row also needs its case and its period
+    if (!is.null(panel)) keep <- keep & !is.na(panel$id) & !is.na(panel$period)
     if (!any(keep))
         stop("No case has a value on all the selected variables.", call. = FALSE)
     excluded <- rownames(out)[!keep]
     out <- out[keep, , drop = FALSE]
     attr(out, "excluded") <- excluded
+    if (!is.null(panel)) {
+        attr(out, "panelId") <- panel$id[keep]
+        attr(out, "panelPeriod") <- panel$period[keep]
+        if (anyDuplicated(paste(panel$id[keep], panel$period[keep], sep = "\r")))
+            stop("Panel data: several rows share the same case and the same period.", call. = FALSE)
+        if (max(table(panel$id[keep])) < 2)
+            stop("Panel data: every case appears in a single row, so there is no panel. ",
+                 "The 'case' variable probably contains the period too (e.g. 'id1-2012'): ",
+                 "either leave the period variable empty so that this column is split at the separator, ",
+                 "or choose a variable that identifies the case only.", call. = FALSE)
+        if (length(unique(panel$period[keep])) < 2)
+            stop("Panel data: there is a single period in the data.", call. = FALSE)
+    }
 
     out
 }
@@ -890,6 +905,8 @@ qcaFissHtml <- function(rows, pars, conditions, outcome, negateOutcome, dat) {
         glyph(present, is_core)
     }
 
+    layout <- list()
+
     # one table per solution: alternative solutions must not be read as one
     one_table <- function(k) {
         m <- models[k]
@@ -905,6 +922,8 @@ qcaFissHtml <- function(rows, pars, conditions, outcome, negateOutcome, dat) {
         within <- ave(group, group, FUN = seq_along)
         size <- ave(group, group, FUN = length)
         labels <- paste0(group, ifelse(size > 1, letters[within], ""))
+        layout[[k]] <<- data.frame(model = m, term = paths$term[idx], label = labels,
+                                   group = group, stringsAsFactors = FALSE)
         gap <- ifelse(within == 1 & group > 1, "padding-left:18px;", "")
         total <- function(col) num(rows[[col]][rows$model == m & rows$term == "Solution"][1])
         span <- function(label, value, style = "") paste0(
@@ -963,7 +982,7 @@ qcaFissHtml <- function(rows, pars, conditions, outcome, negateOutcome, dat) {
     }, logical(1)))
 
     # a caption takes the width of its table, so the legend cannot stick out
-    paste0(warning,
+    html <- paste0(warning,
         "<table style='border-collapse:collapse;border:none;'>",
         "<caption style='caption-side:bottom;text-align:left;font-size:90%;padding-top:6px;'>",
         glyph(TRUE, TRUE), " core condition present; ",
@@ -977,4 +996,6 @@ qcaFissHtml <- function(rows, pars, conditions, outcome, negateOutcome, dat) {
         esc(paste(pars, collapse = " + ")), ".",
         if (length(none)) " Some configurations contain no prime implicant of it: all their conditions are shown as peripheral." else "",
         "</caption><tr><td style='padding:0;'>", body, "</td></tr></table>")
+    attr(html, "layout") <- do.call(rbind, layout)
+    html
 }

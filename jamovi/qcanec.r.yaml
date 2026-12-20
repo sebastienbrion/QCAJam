@@ -40,6 +40,135 @@ items:
         - ronCut
         - covCut
 
+    - name: panelfit
+      title: Panel data - pooled fit and panel structure
+      type: Table
+      rows: 0
+      visible: (panel)
+      refs: garciacastro2016
+      columns:
+        - name: term
+          title: Condition
+          type: text
+        - name: po
+          title: Pooled consistency
+          type: number
+          format: zto
+        - name: pov
+          title: Pooled coverage
+          type: number
+          format: zto
+        - name: dbe
+          title: Between periods (adjusted)
+          type: number
+          format: zto
+          superTitle: Distance
+        - name: dwi
+          title: Within cases (adjusted)
+          type: number
+          format: zto
+          superTitle: Distance
+        - name: level
+          title: Panel structure
+          type: text
+      clearWith:
+        - outcome
+        - conditions
+        - negateOutcome
+        - showNegated
+        - inclCut
+        - ronCut
+        - covCut
+        - panel
+        - panelCase
+        - panelPeriod
+        - panelSep
+        - panelFirst
+        - panelByPeriod
+        - panelByCase
+        - panelMaxCases
+
+    - name: panelperiod
+      title: Panel data - consistency and coverage by period
+      type: Table
+      rows: 0
+      visible: (panel && panelByPeriod)
+      refs: garciacastro2016
+      columns:
+        - name: term
+          title: Condition
+          type: text
+          combineBelow: true
+        - name: period
+          title: Period
+          type: text
+        - name: cons
+          title: Consistency (between)
+          type: number
+          format: zto
+        - name: cov
+          title: Coverage (between)
+          type: number
+          format: zto
+      clearWith:
+        - outcome
+        - conditions
+        - negateOutcome
+        - showNegated
+        - inclCut
+        - ronCut
+        - covCut
+        - panel
+        - panelCase
+        - panelPeriod
+        - panelSep
+        - panelFirst
+        - panelByPeriod
+        - panelByCase
+        - panelMaxCases
+
+    - name: panelcase
+      title: Panel data - consistency and coverage by case
+      type: Table
+      rows: 0
+      visible: (panel && panelByCase)
+      refs: garciacastro2016
+      columns:
+        - name: term
+          title: Condition
+          type: text
+          combineBelow: true
+        - name: case
+          title: Case
+          type: text
+        - name: cons
+          title: Consistency (within)
+          type: number
+          format: zto
+        - name: cov
+          title: Coverage (within)
+          type: number
+          format: zto
+        - name: periods
+          title: Periods
+          type: integer
+      clearWith:
+        - outcome
+        - conditions
+        - negateOutcome
+        - showNegated
+        - inclCut
+        - ronCut
+        - covCut
+        - panel
+        - panelCase
+        - panelPeriod
+        - panelSep
+        - panelFirst
+        - panelByPeriod
+        - panelByCase
+        - panelMaxCases
+
     - name: text
       title: Messages
       type: Preformatted

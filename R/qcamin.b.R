@@ -38,7 +38,8 @@ qcaminClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
             outcome <- self$options$outcome
             conds   <- self$options$conditions
             vars    <- c(conds, outcome)
-            dat <- qcaPrepareData(self$data, vars, self$options$caseLabels)
+            pkeys <- qcaPanelKeys(self$data, self$options)
+            dat <- qcaPrepareData(self$data, vars, self$options$caseLabels, pkeys)
 
             tt <- QCA::truthTable(
                 dat,
@@ -202,6 +203,20 @@ qcaminClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
                 if (nrow(drows) == 0)
                     devtab$setNote("none", if (self$options$onlyKind) "No case is deviant in kind." else "No deviant case.")
             }
+            # ---- panel data: pooled, between-period and within-case fit
+            if (self$options$panel) {
+                items <- unique(srows[, c("model", "term")])
+                xs <- lapply(seq_len(nrow(items)), function(i) {
+                    if (items$term[i] == "Solution")
+                        qcaSolutionScores(srows$term[srows$model == items$model[i] & srows$term != "Solution"], dat)
+                    else qcaSolutionScores(items$term[i], dat)
+                })
+                yy <- dat[[outcome]]
+                if (self$options$negateOutcome) yy <- 1 - yy
+                pid <- attr(dat, "panelId"); pper <- attr(dat, "panelPeriod")
+                pan <- qcaPanelAll(items, xs, yy, pid, pper, FALSE, self$options$panelMaxCases)
+                qcaPanelFill(self$results, self$options, pan, pid, pper, FALSE)
+            }
             # ---- Fiss configuration table (intermediate solution only)
             if (sol == "intermediate" && self$options$showFiss) {
                 one <- if (length(chartres$solution) == 1) 1L else keep
@@ -215,6 +230,19 @@ qcaminClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
                 }
                 self$results$fiss$setContent(fiss)
                 self$results$fiss$setVisible(TRUE)
+                # ---- panel data: cases per configuration and period
+                lay <- attr(fiss, "layout")
+                if (self$options$panel && self$options$panelTrend && !is.null(lay)) {
+                    tr <- qcaPanelTrend(lay, dat, attr(dat, "panelPeriod"), self$options$panelMerge)
+                    self$results$trendplot$setState(tr)
+                    ttab <- self$results$trendtab
+                    for (i in seq_len(nrow(tr)))
+                        ttab$addRow(rowKey = i, values = as.list(tr[i, c("model", "label", "term", "period", "n")]))
+                    ttab$setNote("def", paste0("Number of case-period observations whose membership in the ",
+                        "configuration exceeds 0.5 (as in 'Number of cases' of the table above). An observation can ",
+                        "belong to several configurations, or to none.",
+                        if (self$options$panelMerge) " Variants sharing the same core conditions (1a, 1b) are merged: an observation in several of them is counted once." else ""))
+                }
             }
 
             if (sol == "intermediate") {
@@ -233,6 +261,13 @@ qcaminClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
                 "pri",
                 "Consistency = inclS, PRI = proportional reduction in inconsistency, coverage = covS / covU. The 'Solution' row gives the overall fit of the model."
             )
+        },
+
+        .plotTrend = function(image, ...) {
+            tr <- image$state
+            if (is.null(tr)) return(FALSE)
+            qcaPanelTrendPlot(tr)
+            TRUE
         },
 
         .fillChart = function(chart, choice, picked, solutions, conds, sol, map, tests) {

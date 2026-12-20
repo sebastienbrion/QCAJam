@@ -137,4 +137,60 @@ options:
       min: 0
       max: 100
       default: 10
+
+    - name: panel
+      title: Panel data (one row per case and period)
+      type: Bool
+      default: false
+
+    - name: panelCase
+      title: Case variable (or column to split)
+      type: Variable
+      permitted: [numeric, factor, id]
+
+    - name: panelPeriod
+      title: Period variable
+      type: Variable
+      permitted: [numeric, factor, id]
+
+    - name: panelSep
+      title: Separator used to split the column
+      type: String
+      default: '-'
+
+    - name: panelFirst
+      title: In the column, the first part is
+      type: List
+      options:
+        - name: case
+          title: The case
+        - name: period
+          title: The period
+      default: case
+
+    - name: panelByPeriod
+      title: Show the table by period
+      type: Bool
+      default: true
+
+    - name: panelByCase
+      title: Show the table by case
+      type: Bool
+      default: true
+
+    - name: panelMaxCases
+      title: Cases listed per set (0 = all)
+      type: Integer
+      min: 0
+      default: 0
+
+    - name: panelTrend
+      title: Chart the number of cases per configuration and period
+      type: Bool
+      default: false
+
+    - name: panelMerge
+      title: Merge the variants of a configuration (1a, 1b...)
+      type: Bool
+      default: false
 ...

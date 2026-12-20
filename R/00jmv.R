@@ -7,4 +7,12 @@
         `author`="Du\u0219a, A.", 
         `year`=2019, 
         `title`="QCA with R. A comprehensive resource", 
-        `publisher`="Springer International Publishing"))
+        `publisher`="Springer International Publishing"), 
+    `garciacastro2016`=list(
+        `type`="article", 
+        `author`="Garc\u00EDa-Castro, R., & Ari\u00F1o, M. A.", 
+        `year`=2016, 
+        `title`="A general approach to panel data set-theoretic research", 
+        `journal`="Journal of Advances in Management Sciences & Information Systems", 
+        `volume`=2, 
+        `doi`="10.6000/2371-1647.2016.02.06"))

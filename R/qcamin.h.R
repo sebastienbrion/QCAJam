@@ -25,7 +25,17 @@ qcaminOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             rowDom = FALSE,
             robIncl = "",
             robN = "",
-            robShift = 10, ...) {
+            robShift = 10,
+            panel = FALSE,
+            panelCase = NULL,
+            panelPeriod = NULL,
+            panelSep = "-",
+            panelFirst = "case",
+            panelByPeriod = TRUE,
+            panelByCase = TRUE,
+            panelMaxCases = 0,
+            panelTrend = FALSE,
+            panelMerge = FALSE, ...) {
 
             super$initialize(
                 package="QCAJam",
@@ -146,6 +156,56 @@ qcaminOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 min=0,
                 max=100,
                 default=10)
+            private$..panel <- jmvcore::OptionBool$new(
+                "panel",
+                panel,
+                default=FALSE)
+            private$..panelCase <- jmvcore::OptionVariable$new(
+                "panelCase",
+                panelCase,
+                permitted=list(
+                    "numeric",
+                    "factor",
+                    "id"))
+            private$..panelPeriod <- jmvcore::OptionVariable$new(
+                "panelPeriod",
+                panelPeriod,
+                permitted=list(
+                    "numeric",
+                    "factor",
+                    "id"))
+            private$..panelSep <- jmvcore::OptionString$new(
+                "panelSep",
+                panelSep,
+                default="-")
+            private$..panelFirst <- jmvcore::OptionList$new(
+                "panelFirst",
+                panelFirst,
+                options=list(
+                    "case",
+                    "period"),
+                default="case")
+            private$..panelByPeriod <- jmvcore::OptionBool$new(
+                "panelByPeriod",
+                panelByPeriod,
+                default=TRUE)
+            private$..panelByCase <- jmvcore::OptionBool$new(
+                "panelByCase",
+                panelByCase,
+                default=TRUE)
+            private$..panelMaxCases <- jmvcore::OptionInteger$new(
+                "panelMaxCases",
+                panelMaxCases,
+                min=0,
+                default=0)
+            private$..panelTrend <- jmvcore::OptionBool$new(
+                "panelTrend",
+                panelTrend,
+                default=FALSE)
+            private$..panelMerge <- jmvcore::OptionBool$new(
+                "panelMerge",
+                panelMerge,
+                default=FALSE)
 
             self$.addOption(private$..outcome)
             self$.addOption(private$..conditions)
@@ -167,6 +227,16 @@ qcaminOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..robIncl)
             self$.addOption(private$..robN)
             self$.addOption(private$..robShift)
+            self$.addOption(private$..panel)
+            self$.addOption(private$..panelCase)
+            self$.addOption(private$..panelPeriod)
+            self$.addOption(private$..panelSep)
+            self$.addOption(private$..panelFirst)
+            self$.addOption(private$..panelByPeriod)
+            self$.addOption(private$..panelByCase)
+            self$.addOption(private$..panelMaxCases)
+            self$.addOption(private$..panelTrend)
+            self$.addOption(private$..panelMerge)
         }),
     active = list(
         outcome = function() private$..outcome$value,
@@ -188,7 +258,17 @@ qcaminOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         rowDom = function() private$..rowDom$value,
         robIncl = function() private$..robIncl$value,
         robN = function() private$..robN$value,
-        robShift = function() private$..robShift$value),
+        robShift = function() private$..robShift$value,
+        panel = function() private$..panel$value,
+        panelCase = function() private$..panelCase$value,
+        panelPeriod = function() private$..panelPeriod$value,
+        panelSep = function() private$..panelSep$value,
+        panelFirst = function() private$..panelFirst$value,
+        panelByPeriod = function() private$..panelByPeriod$value,
+        panelByCase = function() private$..panelByCase$value,
+        panelMaxCases = function() private$..panelMaxCases$value,
+        panelTrend = function() private$..panelTrend$value,
+        panelMerge = function() private$..panelMerge$value),
     private = list(
         ..outcome = NA,
         ..conditions = NA,
@@ -209,7 +289,17 @@ qcaminOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..rowDom = NA,
         ..robIncl = NA,
         ..robN = NA,
-        ..robShift = NA)
+        ..robShift = NA,
+        ..panel = NA,
+        ..panelCase = NA,
+        ..panelPeriod = NA,
+        ..panelSep = NA,
+        ..panelFirst = NA,
+        ..panelByPeriod = NA,
+        ..panelByCase = NA,
+        ..panelMaxCases = NA,
+        ..panelTrend = NA,
+        ..panelMerge = NA)
 )
 
 qcaminResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
@@ -222,7 +312,12 @@ qcaminResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         pisol = function() private$.items[["pisol"]],
         sol = function() private$.items[["sol"]],
         deviant = function() private$.items[["deviant"]],
+        panelfit = function() private$.items[["panelfit"]],
+        panelperiod = function() private$.items[["panelperiod"]],
+        panelcase = function() private$.items[["panelcase"]],
         fiss = function() private$.items[["fiss"]],
+        trendplot = function() private$.items[["trendplot"]],
+        trendtab = function() private$.items[["trendtab"]],
         text = function() private$.items[["text"]]),
     private = list(),
     public=list(
@@ -412,6 +507,180 @@ qcaminResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "modelKeep",
                     "showDeviant",
                     "onlyKind")))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="panelfit",
+                title="Panel data - pooled fit and panel structure",
+                rows=0,
+                visible="(panel)",
+                refs="garciacastro2016",
+                columns=list(
+                    list(
+                        `name`="model", 
+                        `title`="Model", 
+                        `type`="text", 
+                        `combineBelow`=TRUE),
+                    list(
+                        `name`="term", 
+                        `title`="Configuration", 
+                        `type`="text"),
+                    list(
+                        `name`="po", 
+                        `title`="Pooled consistency", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="pov", 
+                        `title`="Pooled coverage", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="dbe", 
+                        `title`="Between periods (adjusted)", 
+                        `type`="number", 
+                        `format`="zto", 
+                        `superTitle`="Distance"),
+                    list(
+                        `name`="dwi", 
+                        `title`="Within cases (adjusted)", 
+                        `type`="number", 
+                        `format`="zto", 
+                        `superTitle`="Distance"),
+                    list(
+                        `name`="level", 
+                        `title`="Panel structure", 
+                        `type`="text")),
+                clearWith=list(
+                    "outcome",
+                    "conditions",
+                    "negateOutcome",
+                    "caseLabels",
+                    "inclCut",
+                    "priCut",
+                    "nCut",
+                    "solution",
+                    "dirExp",
+                    "piChoice",
+                    "rowDom",
+                    "modelKeep",
+                    "panel",
+                    "panelCase",
+                    "panelPeriod",
+                    "panelSep",
+                    "panelFirst",
+                    "panelByPeriod",
+                    "panelByCase",
+                    "panelMaxCases")))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="panelperiod",
+                title="Panel data - consistency and coverage by period",
+                rows=0,
+                visible="(panel && panelByPeriod)",
+                refs="garciacastro2016",
+                columns=list(
+                    list(
+                        `name`="model", 
+                        `title`="Model", 
+                        `type`="text", 
+                        `combineBelow`=TRUE),
+                    list(
+                        `name`="term", 
+                        `title`="Configuration", 
+                        `type`="text", 
+                        `combineBelow`=TRUE),
+                    list(
+                        `name`="period", 
+                        `title`="Period", 
+                        `type`="text"),
+                    list(
+                        `name`="cons", 
+                        `title`="Consistency (between)", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="cov", 
+                        `title`="Coverage (between)", 
+                        `type`="number", 
+                        `format`="zto")),
+                clearWith=list(
+                    "outcome",
+                    "conditions",
+                    "negateOutcome",
+                    "caseLabels",
+                    "inclCut",
+                    "priCut",
+                    "nCut",
+                    "solution",
+                    "dirExp",
+                    "piChoice",
+                    "rowDom",
+                    "modelKeep",
+                    "panel",
+                    "panelCase",
+                    "panelPeriod",
+                    "panelSep",
+                    "panelFirst",
+                    "panelByPeriod",
+                    "panelByCase",
+                    "panelMaxCases")))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="panelcase",
+                title="Panel data - consistency and coverage by case",
+                rows=0,
+                visible="(panel && panelByCase)",
+                refs="garciacastro2016",
+                columns=list(
+                    list(
+                        `name`="model", 
+                        `title`="Model", 
+                        `type`="text", 
+                        `combineBelow`=TRUE),
+                    list(
+                        `name`="term", 
+                        `title`="Configuration", 
+                        `type`="text", 
+                        `combineBelow`=TRUE),
+                    list(
+                        `name`="case", 
+                        `title`="Case", 
+                        `type`="text"),
+                    list(
+                        `name`="cons", 
+                        `title`="Consistency (within)", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="cov", 
+                        `title`="Coverage (within)", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="periods", 
+                        `title`="Periods", 
+                        `type`="integer")),
+                clearWith=list(
+                    "outcome",
+                    "conditions",
+                    "negateOutcome",
+                    "caseLabels",
+                    "inclCut",
+                    "priCut",
+                    "nCut",
+                    "solution",
+                    "dirExp",
+                    "piChoice",
+                    "rowDom",
+                    "modelKeep",
+                    "panel",
+                    "panelCase",
+                    "panelPeriod",
+                    "panelSep",
+                    "panelFirst",
+                    "panelByPeriod",
+                    "panelByCase",
+                    "panelMaxCases")))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="fiss",
@@ -431,6 +700,87 @@ qcaminResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "rowDom",
                     "modelKeep",
                     "showFiss")))
+            self$add(jmvcore::Image$new(
+                options=options,
+                name="trendplot",
+                title="Number of cases per configuration and period",
+                width=640,
+                height=420,
+                renderFun=".plotTrend",
+                visible="(panel && panelTrend && showFiss)",
+                refs="garciacastro2016",
+                clearWith=list(
+                    "outcome",
+                    "conditions",
+                    "caseLabels",
+                    "inclCut",
+                    "priCut",
+                    "nCut",
+                    "negateOutcome",
+                    "solution",
+                    "dirExp",
+                    "piChoice",
+                    "rowDom",
+                    "modelKeep",
+                    "showFiss",
+                    "panel",
+                    "panelCase",
+                    "panelPeriod",
+                    "panelSep",
+                    "panelFirst",
+                    "panelTrend",
+                    "panelMerge")))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="trendtab",
+                title="Number of cases per configuration and period",
+                rows=0,
+                visible="(panel && panelTrend && showFiss)",
+                columns=list(
+                    list(
+                        `name`="model", 
+                        `title`="Model", 
+                        `type`="text", 
+                        `combineBelow`=TRUE),
+                    list(
+                        `name`="label", 
+                        `title`="Configuration", 
+                        `type`="text", 
+                        `combineBelow`=TRUE),
+                    list(
+                        `name`="term", 
+                        `title`="Expression", 
+                        `type`="text", 
+                        `combineBelow`=TRUE),
+                    list(
+                        `name`="period", 
+                        `title`="Period", 
+                        `type`="text"),
+                    list(
+                        `name`="n", 
+                        `title`="Cases (membership > 0.5)", 
+                        `type`="integer")),
+                clearWith=list(
+                    "outcome",
+                    "conditions",
+                    "caseLabels",
+                    "inclCut",
+                    "priCut",
+                    "nCut",
+                    "negateOutcome",
+                    "solution",
+                    "dirExp",
+                    "piChoice",
+                    "rowDom",
+                    "modelKeep",
+                    "showFiss",
+                    "panel",
+                    "panelCase",
+                    "panelPeriod",
+                    "panelSep",
+                    "panelFirst",
+                    "panelTrend",
+                    "panelMerge")))
             self$add(jmvcore::Preformatted$new(
                 options=options,
                 name="text",
@@ -482,6 +832,16 @@ qcaminBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param robIncl .
 #' @param robN .
 #' @param robShift .
+#' @param panel .
+#' @param panelCase .
+#' @param panelPeriod .
+#' @param panelSep .
+#' @param panelFirst .
+#' @param panelByPeriod .
+#' @param panelByCase .
+#' @param panelMaxCases .
+#' @param panelTrend .
+#' @param panelMerge .
 #' @return A results object containing:
 #' \tabular{llllll}{
 #'   \code{results$ttable} \tab \tab \tab \tab \tab a table \cr
@@ -490,7 +850,12 @@ qcaminBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$pisol} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$sol} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$deviant} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$panelfit} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$panelperiod} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$panelcase} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$fiss} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$trendplot} \tab \tab \tab \tab \tab an image \cr
+#'   \code{results$trendtab} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$text} \tab \tab \tab \tab \tab a preformatted \cr
 #' }
 #'
@@ -522,7 +887,17 @@ qcamin <- function(
     rowDom = FALSE,
     robIncl = "",
     robN = "",
-    robShift = 10) {
+    robShift = 10,
+    panel = FALSE,
+    panelCase,
+    panelPeriod,
+    panelSep = "-",
+    panelFirst = "case",
+    panelByPeriod = TRUE,
+    panelByCase = TRUE,
+    panelMaxCases = 0,
+    panelTrend = FALSE,
+    panelMerge = FALSE) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
         stop("qcamin requires jmvcore to be installed (restart may be required)")
@@ -530,12 +905,16 @@ qcamin <- function(
     if ( ! missing(outcome)) outcome <- jmvcore::resolveQuo(jmvcore::enquo(outcome))
     if ( ! missing(conditions)) conditions <- jmvcore::resolveQuo(jmvcore::enquo(conditions))
     if ( ! missing(caseLabels)) caseLabels <- jmvcore::resolveQuo(jmvcore::enquo(caseLabels))
+    if ( ! missing(panelCase)) panelCase <- jmvcore::resolveQuo(jmvcore::enquo(panelCase))
+    if ( ! missing(panelPeriod)) panelPeriod <- jmvcore::resolveQuo(jmvcore::enquo(panelPeriod))
     if (missing(data))
         data <- jmvcore::marshalData(
             parent.frame(),
             `if`( ! missing(outcome), outcome, NULL),
             `if`( ! missing(conditions), conditions, NULL),
-            `if`( ! missing(caseLabels), caseLabels, NULL))
+            `if`( ! missing(caseLabels), caseLabels, NULL),
+            `if`( ! missing(panelCase), panelCase, NULL),
+            `if`( ! missing(panelPeriod), panelPeriod, NULL))
 
 
     options <- qcaminOptions$new(
@@ -558,7 +937,17 @@ qcamin <- function(
         rowDom = rowDom,
         robIncl = robIncl,
         robN = robN,
-        robShift = robShift)
+        robShift = robShift,
+        panel = panel,
+        panelCase = panelCase,
+        panelPeriod = panelPeriod,
+        panelSep = panelSep,
+        panelFirst = panelFirst,
+        panelByPeriod = panelByPeriod,
+        panelByCase = panelByCase,
+        panelMaxCases = panelMaxCases,
+        panelTrend = panelTrend,
+        panelMerge = panelMerge)
 
     analysis <- qcaminClass$new(
         options = options,

@@ -2,7 +2,7 @@ title: QCA necessity
 name: qcanec
 jus: '3.0'
 stage: 0
-compilerMode: aggressive
+compilerMode: tame
 children:
   - type: VariableSupplier
     persistentItems: false
@@ -20,6 +20,20 @@ children:
         children:
           - type: VariablesListBox
             name: conditions
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Panel - case or column to split
+        children:
+          - type: VariablesListBox
+            name: panelCase
+            maxItemCount: 1
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Panel - period (optional)
+        children:
+          - type: VariablesListBox
+            name: panelPeriod
+            maxItemCount: 1
             isTarget: true
   - type: LayoutBox
     margin: large
@@ -46,3 +60,30 @@ children:
       - type: TextBox
         name: ronCut
         format: number
+  - type: CollapseBox
+    label: Panel data (case x period)
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: panel
+          - type: TextBox
+            name: panelSep
+            format: string
+            enable: (panel)
+          - type: ComboBox
+            name: panelFirst
+            enable: (panel)
+          - type: CheckBox
+            name: panelByPeriod
+            enable: (panel)
+          - type: CheckBox
+            name: panelByCase
+            enable: (panel)
+          - type: TextBox
+            name: panelMaxCases
+            format: number
+            enable: (panel)

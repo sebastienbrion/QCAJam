@@ -16,7 +16,8 @@ qcanecClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
             outcome <- self$options$outcome
             conds   <- self$options$conditions
             vars    <- c(conds, outcome)
-            dat <- qcaPrepareData(self$data, vars)
+            pkeys <- qcaPanelKeys(self$data, self$options)
+            dat <- qcaPrepareData(self$data, vars, NULL, pkeys)
 
             rows <- qcaNecessityRows(
                 dat, outcome, conds,
@@ -34,6 +35,16 @@ qcanecClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
 
             for (i in seq_len(nrow(rows))) {
                 tab$addRow(rowKey = i, values = as.list(rows[i, , drop = FALSE]))
+            }
+
+            if (self$options$panel) {
+                items <- data.frame(model = NA_character_, term = rows$cond, stringsAsFactors = FALSE)
+                xs <- lapply(rows$cond, qcaSolutionScores, dat = dat)
+                yy <- dat[[outcome]]
+                if (self$options$negateOutcome) yy <- 1 - yy
+                pid <- attr(dat, "panelId"); pper <- attr(dat, "panelPeriod")
+                pan <- qcaPanelAll(items, xs, yy, pid, pper, TRUE, self$options$panelMaxCases)
+                qcaPanelFill(self$results, self$options, pan, pid, pper, TRUE)
             }
 
             missing <- qcaMissingNote(attr(dat, "excluded"))

@@ -33,6 +33,20 @@ children:
             name: caseLabels
             maxItemCount: 1
             isTarget: true
+      - type: TargetLayoutBox
+        label: Panel - case or column to split
+        children:
+          - type: VariablesListBox
+            name: panelCase
+            maxItemCount: 1
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Panel - period (optional)
+        children:
+          - type: VariablesListBox
+            name: panelPeriod
+            maxItemCount: 1
+            isTarget: true
   - type: Label
     label: Model settings
     children:
@@ -119,6 +133,39 @@ children:
           - type: CheckBox
             name: onlyKind
             enable: (showDeviant)
+  - type: CollapseBox
+    label: Panel data (case x period)
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: panel
+          - type: TextBox
+            name: panelSep
+            format: string
+            enable: (panel)
+          - type: ComboBox
+            name: panelFirst
+            enable: (panel)
+          - type: CheckBox
+            name: panelByPeriod
+            enable: (panel)
+          - type: CheckBox
+            name: panelByCase
+            enable: (panel)
+          - type: TextBox
+            name: panelMaxCases
+            format: number
+            enable: (panel)
+          - type: CheckBox
+            name: panelTrend
+            enable: (panel && showFiss)
+          - type: CheckBox
+            name: panelMerge
+            enable: (panel && showFiss && panelTrend)
   - type: CollapseBox
     label: Graphical representation (Fiss table, intermediate solution)
     collapsed: true

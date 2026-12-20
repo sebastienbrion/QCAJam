@@ -12,7 +12,15 @@ qcanecOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             showNegated = TRUE,
             inclCut = 0.9,
             covCut = 0.6,
-            ronCut = 0.5, ...) {
+            ronCut = 0.5,
+            panel = FALSE,
+            panelCase = NULL,
+            panelPeriod = NULL,
+            panelSep = "-",
+            panelFirst = "case",
+            panelByPeriod = TRUE,
+            panelByCase = TRUE,
+            panelMaxCases = 0, ...) {
 
             super$initialize(
                 package="QCAJam",
@@ -58,6 +66,48 @@ qcanecOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 min=0,
                 max=1,
                 default=0.5)
+            private$..panel <- jmvcore::OptionBool$new(
+                "panel",
+                panel,
+                default=FALSE)
+            private$..panelCase <- jmvcore::OptionVariable$new(
+                "panelCase",
+                panelCase,
+                permitted=list(
+                    "numeric",
+                    "factor",
+                    "id"))
+            private$..panelPeriod <- jmvcore::OptionVariable$new(
+                "panelPeriod",
+                panelPeriod,
+                permitted=list(
+                    "numeric",
+                    "factor",
+                    "id"))
+            private$..panelSep <- jmvcore::OptionString$new(
+                "panelSep",
+                panelSep,
+                default="-")
+            private$..panelFirst <- jmvcore::OptionList$new(
+                "panelFirst",
+                panelFirst,
+                options=list(
+                    "case",
+                    "period"),
+                default="case")
+            private$..panelByPeriod <- jmvcore::OptionBool$new(
+                "panelByPeriod",
+                panelByPeriod,
+                default=TRUE)
+            private$..panelByCase <- jmvcore::OptionBool$new(
+                "panelByCase",
+                panelByCase,
+                default=TRUE)
+            private$..panelMaxCases <- jmvcore::OptionInteger$new(
+                "panelMaxCases",
+                panelMaxCases,
+                min=0,
+                default=0)
 
             self$.addOption(private$..outcome)
             self$.addOption(private$..conditions)
@@ -66,6 +116,14 @@ qcanecOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..inclCut)
             self$.addOption(private$..covCut)
             self$.addOption(private$..ronCut)
+            self$.addOption(private$..panel)
+            self$.addOption(private$..panelCase)
+            self$.addOption(private$..panelPeriod)
+            self$.addOption(private$..panelSep)
+            self$.addOption(private$..panelFirst)
+            self$.addOption(private$..panelByPeriod)
+            self$.addOption(private$..panelByCase)
+            self$.addOption(private$..panelMaxCases)
         }),
     active = list(
         outcome = function() private$..outcome$value,
@@ -74,7 +132,15 @@ qcanecOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         showNegated = function() private$..showNegated$value,
         inclCut = function() private$..inclCut$value,
         covCut = function() private$..covCut$value,
-        ronCut = function() private$..ronCut$value),
+        ronCut = function() private$..ronCut$value,
+        panel = function() private$..panel$value,
+        panelCase = function() private$..panelCase$value,
+        panelPeriod = function() private$..panelPeriod$value,
+        panelSep = function() private$..panelSep$value,
+        panelFirst = function() private$..panelFirst$value,
+        panelByPeriod = function() private$..panelByPeriod$value,
+        panelByCase = function() private$..panelByCase$value,
+        panelMaxCases = function() private$..panelMaxCases$value),
     private = list(
         ..outcome = NA,
         ..conditions = NA,
@@ -82,7 +148,15 @@ qcanecOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..showNegated = NA,
         ..inclCut = NA,
         ..covCut = NA,
-        ..ronCut = NA)
+        ..ronCut = NA,
+        ..panel = NA,
+        ..panelCase = NA,
+        ..panelPeriod = NA,
+        ..panelSep = NA,
+        ..panelFirst = NA,
+        ..panelByPeriod = NA,
+        ..panelByCase = NA,
+        ..panelMaxCases = NA)
 )
 
 qcanecResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
@@ -90,6 +164,9 @@ qcanecResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     inherit = jmvcore::Group,
     active = list(
         nec = function() private$.items[["nec"]],
+        panelfit = function() private$.items[["panelfit"]],
+        panelperiod = function() private$.items[["panelperiod"]],
+        panelcase = function() private$.items[["panelcase"]],
         text = function() private$.items[["text"]]),
     private = list(),
     public=list(
@@ -139,6 +216,150 @@ qcanecResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "inclCut",
                     "ronCut",
                     "covCut")))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="panelfit",
+                title="Panel data - pooled fit and panel structure",
+                rows=0,
+                visible="(panel)",
+                refs="garciacastro2016",
+                columns=list(
+                    list(
+                        `name`="term", 
+                        `title`="Condition", 
+                        `type`="text"),
+                    list(
+                        `name`="po", 
+                        `title`="Pooled consistency", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="pov", 
+                        `title`="Pooled coverage", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="dbe", 
+                        `title`="Between periods (adjusted)", 
+                        `type`="number", 
+                        `format`="zto", 
+                        `superTitle`="Distance"),
+                    list(
+                        `name`="dwi", 
+                        `title`="Within cases (adjusted)", 
+                        `type`="number", 
+                        `format`="zto", 
+                        `superTitle`="Distance"),
+                    list(
+                        `name`="level", 
+                        `title`="Panel structure", 
+                        `type`="text")),
+                clearWith=list(
+                    "outcome",
+                    "conditions",
+                    "negateOutcome",
+                    "showNegated",
+                    "inclCut",
+                    "ronCut",
+                    "covCut",
+                    "panel",
+                    "panelCase",
+                    "panelPeriod",
+                    "panelSep",
+                    "panelFirst",
+                    "panelByPeriod",
+                    "panelByCase",
+                    "panelMaxCases")))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="panelperiod",
+                title="Panel data - consistency and coverage by period",
+                rows=0,
+                visible="(panel && panelByPeriod)",
+                refs="garciacastro2016",
+                columns=list(
+                    list(
+                        `name`="term", 
+                        `title`="Condition", 
+                        `type`="text", 
+                        `combineBelow`=TRUE),
+                    list(
+                        `name`="period", 
+                        `title`="Period", 
+                        `type`="text"),
+                    list(
+                        `name`="cons", 
+                        `title`="Consistency (between)", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="cov", 
+                        `title`="Coverage (between)", 
+                        `type`="number", 
+                        `format`="zto")),
+                clearWith=list(
+                    "outcome",
+                    "conditions",
+                    "negateOutcome",
+                    "showNegated",
+                    "inclCut",
+                    "ronCut",
+                    "covCut",
+                    "panel",
+                    "panelCase",
+                    "panelPeriod",
+                    "panelSep",
+                    "panelFirst",
+                    "panelByPeriod",
+                    "panelByCase",
+                    "panelMaxCases")))
+            self$add(jmvcore::Table$new(
+                options=options,
+                name="panelcase",
+                title="Panel data - consistency and coverage by case",
+                rows=0,
+                visible="(panel && panelByCase)",
+                refs="garciacastro2016",
+                columns=list(
+                    list(
+                        `name`="term", 
+                        `title`="Condition", 
+                        `type`="text", 
+                        `combineBelow`=TRUE),
+                    list(
+                        `name`="case", 
+                        `title`="Case", 
+                        `type`="text"),
+                    list(
+                        `name`="cons", 
+                        `title`="Consistency (within)", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="cov", 
+                        `title`="Coverage (within)", 
+                        `type`="number", 
+                        `format`="zto"),
+                    list(
+                        `name`="periods", 
+                        `title`="Periods", 
+                        `type`="integer")),
+                clearWith=list(
+                    "outcome",
+                    "conditions",
+                    "negateOutcome",
+                    "showNegated",
+                    "inclCut",
+                    "ronCut",
+                    "covCut",
+                    "panel",
+                    "panelCase",
+                    "panelPeriod",
+                    "panelSep",
+                    "panelFirst",
+                    "panelByPeriod",
+                    "panelByCase",
+                    "panelMaxCases")))
             self$add(jmvcore::Preformatted$new(
                 options=options,
                 name="text",
@@ -177,9 +398,20 @@ qcanecBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param inclCut .
 #' @param covCut .
 #' @param ronCut .
+#' @param panel .
+#' @param panelCase .
+#' @param panelPeriod .
+#' @param panelSep .
+#' @param panelFirst .
+#' @param panelByPeriod .
+#' @param panelByCase .
+#' @param panelMaxCases .
 #' @return A results object containing:
 #' \tabular{llllll}{
 #'   \code{results$nec} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$panelfit} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$panelperiod} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$panelcase} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$text} \tab \tab \tab \tab \tab a preformatted \cr
 #' }
 #'
@@ -198,18 +430,30 @@ qcanec <- function(
     showNegated = TRUE,
     inclCut = 0.9,
     covCut = 0.6,
-    ronCut = 0.5) {
+    ronCut = 0.5,
+    panel = FALSE,
+    panelCase,
+    panelPeriod,
+    panelSep = "-",
+    panelFirst = "case",
+    panelByPeriod = TRUE,
+    panelByCase = TRUE,
+    panelMaxCases = 0) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
         stop("qcanec requires jmvcore to be installed (restart may be required)")
 
     if ( ! missing(outcome)) outcome <- jmvcore::resolveQuo(jmvcore::enquo(outcome))
     if ( ! missing(conditions)) conditions <- jmvcore::resolveQuo(jmvcore::enquo(conditions))
+    if ( ! missing(panelCase)) panelCase <- jmvcore::resolveQuo(jmvcore::enquo(panelCase))
+    if ( ! missing(panelPeriod)) panelPeriod <- jmvcore::resolveQuo(jmvcore::enquo(panelPeriod))
     if (missing(data))
         data <- jmvcore::marshalData(
             parent.frame(),
             `if`( ! missing(outcome), outcome, NULL),
-            `if`( ! missing(conditions), conditions, NULL))
+            `if`( ! missing(conditions), conditions, NULL),
+            `if`( ! missing(panelCase), panelCase, NULL),
+            `if`( ! missing(panelPeriod), panelPeriod, NULL))
 
 
     options <- qcanecOptions$new(
@@ -219,7 +463,15 @@ qcanec <- function(
         showNegated = showNegated,
         inclCut = inclCut,
         covCut = covCut,
-        ronCut = ronCut)
+        ronCut = ronCut,
+        panel = panel,
+        panelCase = panelCase,
+        panelPeriod = panelPeriod,
+        panelSep = panelSep,
+        panelFirst = panelFirst,
+        panelByPeriod = panelByPeriod,
+        panelByCase = panelByCase,
+        panelMaxCases = panelMaxCases)
 
     analysis <- qcanecClass$new(
         options = options,
