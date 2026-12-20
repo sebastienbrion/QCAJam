@@ -38,6 +38,17 @@ analyses:
     category: analyses
     menuGroup: QCAJam
     menuTitle: QCA robustness
+datasets:
+  - name: Lipset (LF)
+    path: lipset_fuzzy.csv
+    description: >-
+      Fuzzy-set membership scores for 18 European countries between the wars
+      (development, urbanisation, literacy, industrialisation, stability and
+      survival of democracy), from Lipset (1959) as calibrated in Rihoux and De
+      Meur (2009). Reproduces the LF dataset of the QCA package.
+    tags:
+      - QCA
+      - Fuzzy sets
 usesNative: true
 minApp: 1.0.8
 
