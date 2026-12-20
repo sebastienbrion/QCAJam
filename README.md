@@ -10,7 +10,7 @@ Version 0.9.0 (beta). Please check important results against another QCA tool be
 |---|---|
 | **QCA calibration** | Direct calibration of a variable into crisp or fuzzy set scores (new variable), with a plot and the number of cases on each side of the crossover. |
 | **QCA necessity** | Consistency, coverage and relevance (RoN) of each condition and its negation; optional panel data diagnostics. |
-| **QCA sufficiency and minimization** | Truth table, complex, parsimonious and intermediate solutions, model ambiguity, Fiss configuration table, optional panel data diagnostics and chart of the configurations over time. |
+| **QCA sufficiency and minimization** | Truth table, complex, parsimonious and intermediate solutions, model ambiguity, Fiss configuration table, deviant cases, optional panel data diagnostics and chart of the configurations over time. |
 | **QCA robustness** | Changes of calibration (Var1), consistency cut-off (Var2) and minimum number of cases (Var3), each compared with the initial solution and, optionally, combined. |
 
 ### Sufficiency and minimization
@@ -19,6 +19,7 @@ Version 0.9.0 (beta). Please check important results against another QCA tool be
 - Directional expectations for the intermediate solution.
 - When several solutions fit the data equally well: prime implicant chart, list of the possible solutions with their fit and two robustness indices, choice of the prime implicants to keep, optional row dominance (as in fsQCA).
 - Optional configuration table in the notation of Fiss (2011), with core and peripheral conditions.
+- Optional table of the **deviant cases** of each solution (Schneider & Rohlfing 2013): deviant in consistency (in kind or in degree) and deviant in coverage, with an option to keep only deviance in kind.
 - Optional panel data diagnostics and chart of the configurations over time (see below).
 
 ### Panel data (necessity and sufficiency)
