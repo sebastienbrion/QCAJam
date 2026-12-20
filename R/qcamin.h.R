@@ -404,7 +404,9 @@ qcaminResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Table$new(
                 options=options,
                 name="sol",
-                refs="dusa2019",
+                refs=list(
+                    "dusa2019",
+                    "parkkinen2023"),
                 title="Solution",
                 rows=0,
                 columns=list(

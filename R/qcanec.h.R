@@ -12,7 +12,7 @@ qcanecOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             showNegated = TRUE,
             inclCut = 0.9,
             covCut = 0.6,
-            ronCut = 0.5,
+            ronCut = 0.6,
             panel = FALSE,
             panelCase = NULL,
             panelPeriod = NULL,
@@ -65,7 +65,7 @@ qcanecOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 ronCut,
                 min=0,
                 max=1,
-                default=0.5)
+                default=0.6)
             private$..panel <- jmvcore::OptionBool$new(
                 "panel",
                 panel,
@@ -430,7 +430,7 @@ qcanec <- function(
     showNegated = TRUE,
     inclCut = 0.9,
     covCut = 0.6,
-    ronCut = 0.5,
+    ronCut = 0.6,
     panel = FALSE,
     panelCase,
     panelPeriod,

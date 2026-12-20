@@ -80,7 +80,9 @@ items:
         - robShift
 
     - name: sol
-      refs: dusa2019
+      refs:
+        - dusa2019
+        - parkkinen2023
       title: Solution
       type: Table
       rows: 0

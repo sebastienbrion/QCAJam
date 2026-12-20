@@ -15,6 +15,11 @@ children:
             name: outcome
             maxItemCount: 1
             isTarget: true
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: negateOutcome
       - type: TargetLayoutBox
         label: Conditions
         children:
@@ -38,8 +43,6 @@ children:
   - type: LayoutBox
     margin: large
     children:
-      - type: CheckBox
-        name: negateOutcome
       - type: CheckBox
         name: showNegated
   - type: LayoutBox

@@ -149,7 +149,9 @@ qcarobResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Table$new(
                 options=options,
                 name="rob",
-                refs="dusa2019",
+                refs=list(
+                    "dusa2019",
+                    "oanaschneider2021"),
                 title="Variation models, each compared with the initial solution",
                 rows=0,
                 columns=list(

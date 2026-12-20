@@ -47,7 +47,7 @@ jmvtools::install()
 
 Outcome: `SURV` (survival of democracy). Conditions: `DEV`, `URB`, `LIT`, `IND`, `STB`. Case labels: `Country`.
 
-**Necessity** (default thresholds: consistency 0.9, coverage 0.6, RoN 0.5): `LIT` and `STB` are flagged as necessary.
+**Necessity** (default thresholds: consistency 0.9, coverage 0.6, RoN 0.6): `STB` is flagged as necessary (`LIT` has a consistency of 0.99 but a RoN of only 0.51).
 
 **Sufficiency** (default cut-offs: consistency 0.8, PRI 0.5, 1 case):
 

@@ -33,8 +33,14 @@ qcanecClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
                 "Necessity analysis for ",
                 if (self$options$negateOutcome) "~" else "", outcome))
 
+            # the conditions flagged as necessary are in bold (jamovi accepts <b> in text cells)
             for (i in seq_len(nrow(rows))) {
-                tab$addRow(rowKey = i, values = as.list(rows[i, , drop = FALSE]))
+                vals <- as.list(rows[i, , drop = FALSE])
+                if (identical(vals$nec, "Yes")) {
+                    vals$cond <- paste0("<b>", vals$cond, "</b>")
+                    vals$nec  <- "<b>Yes</b>"
+                }
+                tab$addRow(rowKey = i, values = vals)
             }
 
             if (self$options$panel) {
