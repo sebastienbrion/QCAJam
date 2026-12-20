@@ -6,7 +6,7 @@ jms: '1.0'
 authors:
   - Sébastien Brion
 maintainer: Sébastien Brion <sebastienbrion@etik.com>
-date: '1970-01-01'
+date: '2026-12-20'
 type: R
 description: >-
   Qualitative Comparative Analysis (QCA) of crisp and fuzzy sets: calibration,
