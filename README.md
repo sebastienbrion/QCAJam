@@ -9,8 +9,8 @@ Version 0.9.0 (beta). Please check important results against another QCA tool be
 | Analysis | What it does |
 |---|---|
 | **QCA calibration** | Direct calibration of a variable into crisp or fuzzy set scores (new variable), with a plot and the number of cases on each side of the crossover. |
-| **QCA necessity** | Consistency, coverage and relevance (RoN) of each condition and its negation. |
-| **QCA sufficiency and minimization** | Truth table, complex, parsimonious and intermediate solutions, model ambiguity and Fiss configuration table. |
+| **QCA necessity** | Consistency, coverage and relevance (RoN) of each condition and its negation; optional panel data diagnostics. |
+| **QCA sufficiency and minimization** | Truth table, complex, parsimonious and intermediate solutions, model ambiguity, Fiss configuration table, optional panel data diagnostics and chart of the configurations over time. |
 | **QCA robustness** | Changes of calibration (Var1), consistency cut-off (Var2) and minimum number of cases (Var3), each compared with the initial solution and, optionally, combined. |
 
 ### Sufficiency and minimization
@@ -19,6 +19,18 @@ Version 0.9.0 (beta). Please check important results against another QCA tool be
 - Directional expectations for the intermediate solution.
 - When several solutions fit the data equally well: prime implicant chart, list of the possible solutions with their fit and two robustness indices, choice of the prime implicants to keep, optional row dominance (as in fsQCA).
 - Optional configuration table in the notation of Fiss (2011), with core and peripheral conditions.
+- Optional panel data diagnostics and chart of the configurations over time (see below).
+
+### Panel data (necessity and sufficiency)
+
+For data with one row per case and period (for example firms observed over several years), the **Panel data** sub-menu of **QCA necessity** and **QCA sufficiency** adds the diagnostics of García-Castro & Ariño (2016):
+
+- The case and the period are two variables, or one column split at a separator (such as `id1-2012`).
+- Pooled consistency and coverage, plus consistency and coverage **by period** (between) and **by case** (within).
+- Distances, adjusted for the number of periods or cases, that tell whether the relation varies across periods (time effects) or across cases (case effects). They are given for each configuration and for the whole solution (sufficiency), or for each condition and its negation (necessity).
+- Missing values remove only the affected rows, so unbalanced panels are supported. The truth table and the minimization still use all the rows pooled.
+
+In **QCA sufficiency**, with the Fiss table, an optional **chart of the number of cases per configuration and period** shows how the configurations evolve over time (a case counts for a configuration when its membership exceeds 0.5), with the figures in a table. The variants of one configuration (1a, 1b) can be merged into a single line.
 
 ## Installation
 
