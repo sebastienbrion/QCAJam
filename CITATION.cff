@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use QCAJam in your work, please cite it as below. Please also cite the QCA R package (Dușa 2019) and, for the robustness and panel analyses, Oana & Schneider (2021) and García-Castro & Ariño (2016)."
+title: "QCAJam: Qualitative Comparative Analysis (QCA) for jamovi"
+type: software
+version: 0.9.0
+date-released: "2026-12-20"
+license: GPL-3.0-or-later
+repository-code: "https://github.com/sebastienbrion/QCAJam"
+abstract: >-
+  A jamovi module for Qualitative Comparative Analysis of crisp and fuzzy sets:
+  calibration, necessity analysis, sufficiency analysis with Boolean
+  minimization (complex, parsimonious and intermediate solutions, prime
+  implicant chart, Fiss configuration table, deviant cases, panel data
+  diagnostics) and fit-oriented robustness tests. Built on the QCA R package.
+keywords:
+  - qualitative comparative analysis
+  - QCA
+  - fuzzy sets
+  - set-theoretic methods
+  - jamovi
+authors:
+  - family-names: Brion
+    given-names: Sébastien
+    orcid: "https://orcid.org/0000-0003-4036-7811"

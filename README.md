@@ -63,12 +63,22 @@ Outcome: `SURV` (survival of democracy). Conditions: `DEV`, `URB`, `LIT`, `IND`,
 - Dușa, A. (2019). *QCA with R. A comprehensive resource*. Springer.
 - Oana, I.-E., & Schneider, C. Q. (2021). A robustness test protocol for applied QCA: Theory and R software application. *Sociological Methods & Research*. https://doi.org/10.1177/00491241211036158
 - Oana, I.-E., Schneider, C. Q., & Thomann, E. (2021). *Qualitative Comparative Analysis using R: A beginner's guide*. Cambridge University Press.
+- García-Castro, R., & Ariño, M. A. (2016). A general approach to panel data set-theoretic research. *Journal of Advances in Management Sciences & Information Systems, 2*. https://doi.org/10.6000/2371-1647.2016.02.06
+- Schneider, C. Q., & Rohlfing, I. (2013). Combining QCA and process tracing in set-theoretic multi-method research. *Sociological Methods & Research, 42*(4), 559-597. https://doi.org/10.1177/0049124113481341
 - Fiss, P. C. (2011). Building better causal theories: A fuzzy set approach to typologies in organization research. *Academy of Management Journal, 54*(2), 393-420.
 - Ragin, C. C. (2008). *Redesigning social inquiry: Fuzzy sets and beyond*. University of Chicago Press.
 - Baumgartner, M., & Thiem, A. (2017). Model ambiguities in configurational comparative research. *Sociological Methods & Research, 46*(4), 954-987.
 - Parkkinen, V.-P., & Baumgartner, M. (2023). Robustness and model selection in configurational causal modeling. *Sociological Methods & Research, 52*(1), 176-208.
 
-Please cite the QCA package and, for the robustness analysis, Oana & Schneider (2021) when you report results obtained with QCAJam.
+## How to cite
+
+If you use QCAJam in your work, please cite it:
+
+> Brion, S. (2026). *QCAJam: Qualitative Comparative Analysis (QCA) for jamovi* (version 0.9.0) [Computer software]. https://github.com/sebastienbrion/QCAJam
+
+GitHub also offers the ready-made reference (BibTeX, APA) in the *Cite this repository* box, built from [CITATION.cff](CITATION.cff).
+
+QCAJam computes everything with the R package **QCA**, so please cite it as well (Dușa 2019, listed above). Cite Oana & Schneider (2021) when you report the robustness analysis, García-Castro & Ariño (2016) for the panel data diagnostics, Fiss (2011) for the configuration table and Schneider & Rohlfing (2013) for deviant cases.
 
 ## Author and licence
 
