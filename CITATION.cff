@@ -2,14 +2,14 @@ cff-version: 1.2.0
 message: "If you use QCAJam in your work, please cite it as below. Please also cite the QCA R package (Dușa 2019) and, for the robustness and panel analyses, Oana & Schneider (2021) and García-Castro & Ariño (2016)."
 title: "QCAJam: Qualitative Comparative Analysis (QCA) for jamovi"
 type: software
-version: 0.9.0
-date-released: "2026-12-20"
+version: 0.9.1
+date-released: "2026-12-21"
 license: GPL-3.0-or-later
-doi: 10.5281/zenodo.25458875
+doi: 10.5281/zenodo.25477157
 identifiers:
   - type: doi
     value: 10.5281/zenodo.25458874
-    description: "Concept DOI: all versions of QCAJam (the DOI above is that of version 0.9.0)"
+    description: "Concept DOI: all versions of QCAJam (the DOI above is that of version 0.9.1)"
 repository-code: "https://github.com/sebastienbrion/QCAJam"
 abstract: >-
   A jamovi module for Qualitative Comparative Analysis of crisp and fuzzy sets:
